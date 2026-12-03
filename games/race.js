@@ -37,7 +37,7 @@ export function carModel(color) {
 }
 
 function buildTrack() {
-  const P = [[-8, -37], [36, -40], [62, -26], [66, 2], [48, 16], [22, 12], [6, 24], [14, 40], [-10, 46], [-40, 40], [-58, 24], [-60, 0], [-52, -28], [-28, -38]];
+  const P = [[-8, -37], [34, -40], [60, -32], [72, -8], [66, 16], [44, 22], [24, 26], [12, 40], [-10, 50], [-40, 46], [-60, 28], [-64, 0], [-54, -28], [-30, -38]];
   const curve = new THREE.CatmullRomCurve3(P.map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal');
   const pts = curve.getSpacedPoints(N).slice(0, N);
   const S = pts.map((p, i) => {
