@@ -34,6 +34,10 @@ export const ICON = {
 
 // Bigger illustrations for the three game cards.
 export const ART = {
+  paint: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round"><rect width="300" height="130" fill="#e9eef7"/>
+    <g stroke="#1f2a44" stroke-width="3"><rect x="20" y="20" width="60" height="40" fill="#ff5a5f"/><rect x="80" y="20" width="60" height="40" fill="#3b9dff"/><rect x="140" y="20" width="60" height="40" fill="#ff5a5f"/><rect x="200" y="20" width="80" height="40" fill="#ffc22e"/>
+    <rect x="20" y="60" width="80" height="50" fill="#22c993"/><rect x="100" y="60" width="60" height="50" fill="#3b9dff"/><rect x="160" y="60" width="60" height="50" fill="#ffc22e"/><rect x="220" y="60" width="60" height="50" fill="#ff5a5f"/></g>
+    <circle cx="150" cy="62" r="16" fill="#fff" stroke="#1f2a44" stroke-width="3"/><circle cx="145" cy="58" r="2.5" fill="#1f2a44"/><circle cx="155" cy="58" r="2.5" fill="#1f2a44"/></svg>`,
   sumo: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
     <rect width="300" height="130" fill="#55b4ff"/><rect y="78" width="300" height="52" fill="#2ea8ff"/>
     <ellipse cx="150" cy="88" rx="110" ry="24" fill="#f2d79b" stroke="#1f2a44" stroke-width="3"/><ellipse cx="150" cy="82" rx="98" ry="18" fill="#86c95f" stroke="#1f2a44" stroke-width="3"/>

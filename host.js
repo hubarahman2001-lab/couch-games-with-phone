@@ -6,10 +6,11 @@ import race from './games/race.js';
 import kitchen from './games/kitchen.js';
 import garden from './games/garden.js';
 import sumo from './games/sumo.js';
+import paint from './games/paint.js';
 
 const $ = s => document.querySelector(s);
-const GAMES = { race, kitchen, garden, sumo };
-const ORDER = ['race', 'kitchen', 'garden', 'sumo'];
+const GAMES = { race, kitchen, garden, sumo, paint };
+const ORDER = ['race', 'kitchen', 'garden', 'sumo', 'paint'];
 
 const stage = createStage($('#gl'));
 const tags = makeTags($('#tags'), stage.camera);
