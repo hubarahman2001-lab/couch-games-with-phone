@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Phone Party controller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="net.js"></script>
+<style>
+:root { --ink: #1f2a44; --pc: #ffc22e; --soft: #4b5878; --font: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--font); color: var(--ink); background: #8fd0ff; touch-action: none; user-select: none; -webkit-user-select: none; }
+body { background: radial-gradient(120% 80% at 50% 0%, #bfe6ff, #8fd0ff 60%, #6fb9f0); }
+body.joined { background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 45%, white), color-mix(in srgb, var(--pc) 80%, #1f2a44 8%)); }
+button { font: inherit; color: inherit; }
+.view { position: fixed; inset: 0; display: none; padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom)); }
+.view.on { display: flex; flex-direction: column; }
+.card { background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 5px 0 var(--ink); padding: 18px; }
+h1 { margin: 0; font-size: 2.3rem; line-height: 1; color: #fff; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); }
+label { display: block; font-weight: 800; font-size: 1.05rem; margin: 10px 0 4px; }
+input[type=text] { width: 100%; font: inherit; font-size: 1.5rem; font-weight: 700; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 16px; outline: none; }
+input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
+#code { letter-spacing: 8px; text-transform: uppercase; text-align: center; }
+.big { width: 100%; margin-top: 16px; padding: 14px; font-size: 1.5rem; font-weight: 800; border: 3px solid var(--ink); border-radius: 20px; background: #ffc22e; box-shadow: 0 5px 0 var(--ink); }
+.big:active, .pick:active, .pad-btn.down, .pedal.down { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.msg { min-height: 1.4em; font-weight: 700; color: #c8102e; margin: 8px 2px 0; }
+.note { color: var(--soft); font-weight: 600; margin: 6px 0 0; line-height: 1.3; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who .dot { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--ink); background: var(--pc); flex: none; box-shadow: 0 3px 0 var(--ink); }
+.who b { font-size: 1.6rem; line-height: 1; display: block; }
+.who span { color: var(--soft); font-weight: 700; }
+.picks { display: grid; gap: 10px; margin-top: 14px; }
+.pick { display: flex; align-items: center; gap: 12px; text-align: left; border: 3px solid var(--ink); border-radius: 18px; background: #fff; padding: 10px 14px; font-weight: 800; font-size: 1.3rem; box-shadow: 0 4px 0 var(--ink); }
+.pick.sel { background: #ffc22e; }
+.pick svg { width: 44px; height: 44px; flex: none; }
+.toggle { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-top: 12px; font-size: 1.05rem; }
+.toggle input { width: 24px; height: 24px; accent-color: #22c993; }
+.status { text-align: center; font-weight: 800; font-size: 1.3rem; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 4px 12px; box-shadow: 0 3px 0 var(--ink); align-self: center; max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meter { height: 12px; width: min(260px, 70%); align-self: center; margin-top: 8px; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffc22e, #ff5a5f); transition: width .2s; }
+.ctrl { flex: 1; display: flex; align-items: stretch; gap: 16px; margin-top: 12px; min-height: 0; }
+.stick { flex: 1; position: relative; border-radius: 28px; background: rgba(255, 255, 255, .35); border: 3px dashed rgba(31, 42, 68, .35); }
+.stick .base { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 3px solid var(--ink); background: rgba(255, 255, 255, .7); display: none; }
+.stick .knob { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; border: 3px solid var(--ink); background: var(--pc); box-shadow: 0 4px 0 var(--ink); display: none; }
+.stick .lbl { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; color: rgba(31, 42, 68, .55); font-size: 1.2rem; text-align: center; padding: 10px; pointer-events: none; }
+.btns { width: 46%; max-width: 280px; display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+.pad-btn, .pedal { border: 3px solid var(--ink); border-radius: 28px; font-weight: 800; font-size: 1.8rem; box-shadow: 0 6px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; }
+.pad-btn small, .pedal small { font-size: 1rem; color: var(--soft); font-weight: 700; margin-top: 4px; }
+.a { background: #22c993; } .b { background: #fff; }
+.race .wheelBox { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.wheel { width: min(42vw, 42vh, 200px); aspect-ratio: 1; transition: transform .05s linear; }
+.steer-btns { display: none; gap: 12px; width: 100%; flex: 1; }
+.steer-btns .pad-btn { flex: 1; background: #fff; }
+.race.buttons .steer-btns { display: flex; }
+.race.buttons .wheel { display: none; }
+.pedal.go { background: #22c993; }
+.pedal.brake { background: #ff8a8a; }
+.small-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.chip { border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; padding: 2px 12px; font-weight: 700; font-size: .95rem; }
+.holding { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 6px; font-weight: 700; min-height: 40px; }
+.holding svg { width: 36px; height: 36px; }
+.wait { flex: 1; display: grid; place-items: center; text-align: center; }
+.wait p { font-size: 1.4rem; font-weight: 800; margin: 0; }
+@media (orientation: portrait) { .ctrl { flex-direction: column; } .btns { width: 100%; max-width: none; grid-template-rows: none; grid-template-columns: 1fr 1fr; height: 38%; } .race .ctrl { flex-direction: column-reverse; } }
+</style>
+</head>
+<body>
+<section id="vJoin" class="view on">
+  <h1>Phone Party</h1>
+  <div class="card" style="margin-top:16px">
+    <label for="name">Your name</label>
+    <input id="name" type="text" maxlength="12" autocomplete="nickname" placeholder="Name">
+    <label for="code">Room code from the big screen</label>
+    <input id="code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+    <button id="joinBtn" class="big">Join</button>
+    <p id="joinMsg" class="msg"></p>
+    <p class="note">Tip: hold the phone sideways for racing.</p>
+  </div>
+</section>
+
+<section id="vLobby" class="view">
+  <div class="card who"><span class="dot"></span><div><b id="meName">You</b><span id="meColor">Player</span></div></div>
+  <div id="lobbyBody" class="card" style="margin-top:14px; overflow:auto"></div>
+</section>
+
+<section id="vPlay" class="view">
+  <div id="status" class="status">Get ready…</div>
+  <div id="meter" class="meter" style="display:none"><i></i></div>
+  <div id="holding" class="holding"></div>
+  <div id="ctrlPad" class="ctrl">
+    <div id="stick" class="stick"><div class="base"></div><div class="knob"></div><div class="lbl">Touch and drag here to walk</div></div>
+    <div class="btns"><button id="bA" class="pad-btn a">A<small id="aLbl">Grab</small></button><button id="bB" class="pad-btn b">B<small id="bLbl">Chop</small></button></div>
+  </div>
+  <div id="ctrlRace" class="ctrl race">
+    <div class="wheelBox">
+      <svg id="wheel" class="wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1f2a44" stroke-width="14"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--pc)" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="#1f2a44"/><path d="M50 50L10 54M50 50L90 54M50 50V92" stroke="#1f2a44" stroke-width="9" stroke-linecap="round"/><rect x="45" y="4" width="10" height="10" rx="3" fill="#fff" stroke="#1f2a44" stroke-width="2"/></svg>
+      <div class="steer-btns"><button id="sL" class="pad-btn">Left</button><button id="sR" class="pad-btn">Right</button></div>
+      <div class="small-row"><button id="modeBtn" class="chip">Use buttons</button><button id="flipBtn" class="chip">Flip tilt</button><button id="zeroBtn" class="chip">Centre</button></div>
+    </div>
+    <div class="btns"><button id="go" class="pedal go">GO<small id="goLbl">hold</small></button><button id="brake" class="pedal brake">Brake<small>and reverse</small></button></div>
+  </div>
+</section>
+
+<section id="vWait" class="view"><div class="wait"><div class="card"><p id="waitMsg">Connecting…</p><p class="note" id="waitNote"></p></div></div></section>
+
+<script type="module">
+import { ICON } from './icons.js';
+const $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+const ls = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+let myId = ls.get('pp-id'); if (!myId) { myId = Math.random().toString(36).slice(2, 10); ls.set('pp-id', myId); }
+$('#name').value = ls.get('pp-name') || '';
+$('#code').value = NET.cleanCode(q.get('r') || '');
+const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot']];
+
+const I = { x: 0, y: 0, a: false, b: false, aN: 0, bN: 0, tilt: 0, useTilt: true, shk: 0 };
+let J = null, me = null, state = null, flip = ls.get('pp-flip') === '1', zero = 0, rawAngle = 0, haveTilt = false;
+
+function view(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); }
+function wait(msg, note = '') { $('#waitMsg').textContent = msg; $('#waitNote').textContent = note; view('vWait'); }
+function vib(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} }
+
+async function askMotion() {
+  try {
+    if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
+    if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission();
+  } catch (_) {}
+}
+// Steering angle from gravity in the screen's own plane, plus shake counting for turbo.
+let lastShake = 0;
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+window.addEventListener('devicemotion', e => {
+  const g = e.accelerationIncludingGravity;
+  if (!g || g.x == null) return;
+  haveTilt = true;
+  let gx = g.x, gy = g.y;
+  if (!iOS) { gx = -gx; gy = -gy; }
+  const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  const r = -ang * Math.PI / 180;
+  const sx = gx * Math.cos(r) - gy * Math.sin(r), sy = gx * Math.sin(r) + gy * Math.cos(r);
+  rawAngle = Math.atan2(sx, -sy);
+  const a = e.acceleration;
+  const mag = a && a.x != null ? Math.hypot(a.x, a.y, a.z) : Math.abs(Math.hypot(g.x, g.y, g.z) - 9.8);
+  const now = performance.now();
+  if (mag > 13 && now - lastShake > 220) { lastShake = now; I.shk++; }
+});
+
+$('#joinBtn').addEventListener('click', async () => {
+  const name = $('#name').value.trim(), code = NET.cleanCode($('#code').value);
+  if (!name) { $('#joinMsg').textContent = 'Type your name first.'; return; }
+  if (code.length !== 5) { $('#joinMsg').textContent = 'The room code has 5 letters. It is on the big screen.'; return; }
+  ls.set('pp-name', name);
+  await askMotion();
+  connect(name, code);
+});
+function connect(name, code) {
+  wait('Joining room ' + code + '…');
+  if (J) try { J.peer.destroy(); } catch (_) {}
+  J = NET.join(code, {
+    open: () => J.send({ t: 'hi', name, id: myId }),
+    data: onMsg,
+    close: () => wait('Lost the connection', 'Check the big screen is still open, then join again.') || setTimeout(() => view('vJoin'), 2500),
+    error: e => { view('vJoin'); $('#joinMsg').textContent = e.type === 'peer-unavailable' || e.type === 'timeout' ? 'No room with that code. Check the big screen.' : 'Could not connect (' + e.type + '). Try again.'; },
+  });
+}
+function onMsg(d) {
+  if (d.t === 'full') { view('vJoin'); $('#joinMsg').textContent = 'That room already has 4 players.'; return; }
+  if (d.t === 'you') { me = d; document.documentElement.style.setProperty('--pc', d.color); document.body.classList.add('joined'); $('#meName').textContent = d.name; $('#meColor').textContent = d.colorName + ' player'; vib(60); return; }
+  if (d.t === 'state') { state = d; render(); return; }
+  if (d.t === 'buzz') { vib(d.ms); return; }
+  if (d.t === 'stat') {
+    $('#status').textContent = d.text;
+    if (typeof d.meter === 'number') { $('#meter').style.display = ''; $('#meter i').style.width = Math.round(d.meter * 100) + '%'; }
+    if ('holding' in d) $('#holding').innerHTML = d.holding && ICON[d.holding] ? ICON[d.holding] + '<span>Holding</span>' : '';
+  }
+}
+function render() {
+  if (!state) return;
+  if (state.mode === 'play') {
+    view('vPlay');
+    const race = state.layout === 'race';
+    $('#ctrlRace').style.display = race ? '' : 'none';
+    $('#ctrlPad').style.display = race ? 'none' : '';
+    $('#meter').style.display = race ? '' : 'none';
+    $('#holding').style.display = race ? 'none' : '';
+    $('#aLbl').textContent = state.game === 'garden' ? 'Use' : 'Grab';
+    $('#bLbl').textContent = state.game === 'garden' ? 'Pet' : 'Chop';
+    $('#goLbl').textContent = state.workout ? 'run on the spot!' : 'hold';
+    $('#status').textContent = state.hint || 'Get ready…';
+    zero = rawAngle;
+    return;
+  }
+  view('vLobby');
+  const b = $('#lobbyBody');
+  if (state.mode === 'results') {
+    b.innerHTML = state.leader
+      ? `<p style="margin:0;font-weight:800;font-size:1.4rem">Round over! Look at the big screen.</p><button class="big" id="again">Play again</button><button class="big" id="menu" style="background:#fff">Pick another game</button>`
+      : `<p style="margin:0;font-weight:800;font-size:1.4rem">Round over! Look at the big screen.</p><p class="note">The first player picks what's next.</p>`;
+    $('#again')?.addEventListener('click', () => J.send({ t: 'cmd', c: 'again' }));
+    $('#menu')?.addEventListener('click', () => J.send({ t: 'cmd', c: 'menu' }));
+    return;
+  }
+  if (state.leader) {
+    b.innerHTML = `<p style="margin:0;font-weight:800;font-size:1.3rem">Pick a game</p><div class="picks">${GAMES.map(([id, n, ic]) => `<button class="pick ${state.game === id ? 'sel' : ''}" data-g="${id}">${ICON[ic]}${n}</button>`).join('')}</div>` +
+      (state.game === 'race' ? `<label class="toggle"><input type="checkbox" id="wo" ${state.workout ? 'checked' : ''}> Workout race: run on the spot to drive</label>` : '') +
+      `<button class="big" id="start">Start ${GAMES.find(g => g[0] === state.game)[1]}</button><p class="note">${state.count} player${state.count === 1 ? '' : 's'} in the room.</p>`;
+    b.querySelectorAll('.pick').forEach(x => x.addEventListener('click', () => J.send({ t: 'pick', g: x.dataset.g })));
+    $('#wo')?.addEventListener('change', e => J.send({ t: 'cmd', c: 'workout', v: e.target.checked }));
+    $('#start').addEventListener('click', () => J.send({ t: 'cmd', c: 'start' }));
+  } else {
+    b.innerHTML = `<p style="margin:0;font-weight:800;font-size:1.4rem">You're in!</p><p class="note">Waiting for the first player to pick a game. Next up: <b>${GAMES.find(g => g[0] === state.game)[1]}</b>.</p>`;
+  }
+}
+
+// ---------- controls ----------
+function hold(el, on, off) {
+  const down = e => { e.preventDefault(); el.classList.add('down'); on(); vib(15); };
+  const up = e => { e.preventDefault(); if (!el.classList.contains('down')) return; el.classList.remove('down'); off && off(); };
+  el.addEventListener('pointerdown', down);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, up));
+}
+hold($('#bA'), () => { I.a = true; I.aN++; send(true); }, () => { I.a = false; });
+hold($('#bB'), () => { I.b = true; I.bN++; send(true); }, () => { I.b = false; });
+hold($('#go'), () => { I.a = true; I.aN++; I.shk++; }, () => { I.a = false; });
+hold($('#brake'), () => { I.b = true; I.bN++; }, () => { I.b = false; });
+let sl = 0, sr = 0;
+hold($('#sL'), () => { sl = 1; }, () => { sl = 0; });
+hold($('#sR'), () => { sr = 1; }, () => { sr = 0; });
+const race = $('#ctrlRace');
+if (ls.get('pp-buttons') === '1') race.classList.add('buttons');
+$('#modeBtn').textContent = race.classList.contains('buttons') ? 'Use tilt' : 'Use buttons';
+$('#modeBtn').addEventListener('click', () => { race.classList.toggle('buttons'); const b = race.classList.contains('buttons'); ls.set('pp-buttons', b ? '1' : '0'); $('#modeBtn').textContent = b ? 'Use tilt' : 'Use buttons'; askMotion(); });
+$('#flipBtn').addEventListener('click', () => { flip = !flip; ls.set('pp-flip', flip ? '1' : '0'); });
+$('#zeroBtn').addEventListener('click', () => { zero = rawAngle; });
+
+// joystick
+const stick = $('#stick'), base = stick.querySelector('.base'), knob = stick.querySelector('.knob');
+let sid = null, ox = 0, oy = 0;
+stick.addEventListener('pointerdown', e => { e.preventDefault(); sid = e.pointerId; stick.setPointerCapture(sid); const r = stick.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; [base, knob].forEach(el => { el.style.display = 'block'; el.style.left = ox + 'px'; el.style.top = oy + 'px'; }); stick.querySelector('.lbl').style.opacity = 0; });
+stick.addEventListener('pointermove', e => {
+  if (e.pointerId !== sid) return;
+  const r = stick.getBoundingClientRect();
+  let dx = e.clientX - r.left - ox, dy = e.clientY - r.top - oy;
+  const d = Math.hypot(dx, dy), M = 60;
+  if (d > M) { dx = dx / d * M; dy = dy / d * M; }
+  knob.style.left = ox + dx + 'px'; knob.style.top = oy + dy + 'px';
+  I.x = dx / M; I.y = -dy / M;
+});
+const stickUp = e => { if (e.pointerId !== sid) return; sid = null; I.x = 0; I.y = 0; base.style.display = knob.style.display = 'none'; stick.querySelector('.lbl').style.opacity = 1; };
+stick.addEventListener('pointerup', stickUp); stick.addEventListener('pointercancel', stickUp);
+
+// keyboard for testing on a laptop
+const keys = {};
+addEventListener('keydown', e => { if (e.repeat) return; keys[e.key] = 1; if (e.key === ' ' || e.key === 'j') { I.a = true; I.aN++; } if (e.key === 'k') { I.b = true; I.bN++; } });
+addEventListener('keyup', e => { keys[e.key] = 0; if (e.key === ' ' || e.key === 'j') I.a = false; if (e.key === 'k') I.b = false; });
+
+let lastSent = '';
+function send(force) {
+  if (!J || !state || state.mode !== 'play') return;
+  const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
+  const buttons = race.classList.contains('buttons') || !haveTilt;
+  let tilt = 0;
+  if (state.layout === 'race') {
+    if (buttons || kx) tilt = (sr - sl) || kx;
+    else { let a = rawAngle - zero; a = Math.atan2(Math.sin(a), Math.cos(a)); tilt = Math.max(-1, Math.min(1, a / 0.55)) * (flip ? -1 : 1); }
+    $('#wheel').style.transform = `rotate(${tilt * 90}deg)`;
+  }
+  const msg = { t: 'in', x: kx || I.x, y: ky || I.y, a: I.a, b: I.b, aN: I.aN, bN: I.bN, tilt, useTilt: true, shk: I.shk };
+  const s = JSON.stringify(msg);
+  if (force || s !== lastSent) { J.send(msg); lastSent = s; }
+}
+setInterval(send, 50);
+setInterval(() => { lastSent = ''; }, 500);
+</script>
+</body>
+</html>
