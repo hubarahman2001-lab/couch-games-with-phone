@@ -110,7 +110,7 @@ function renderCards() {
     const b = document.createElement('button');
     b.className = 'game' + (S.sel === id ? ' sel' : '');
     b.innerHTML = `<span class="art">${ART[id]}</span><h3>${g.title}</h3><p>${g.blurb}</p>` +
-      (id === 'race' ? `<label class="opt"><input type="checkbox" ${S.workout ? 'checked' : ''}> Workout race: run on the spot to drive</label>` : '');
+      (id === 'race' ? `<label class="opt"><input type="checkbox" ${S.workout ? 'checked' : ''}> Workout race</label>` : '');
     b.addEventListener('click', e => {
       if (e.target.closest('label')) return;
       if (S.sel === id) startGame(id); else { S.sel = id; renderCards(); syncPhones(); }
