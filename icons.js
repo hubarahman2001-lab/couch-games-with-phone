@@ -34,6 +34,13 @@ export const ICON = {
 
 // Bigger illustrations for the three game cards.
 export const ART = {
+  sumo: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="300" height="130" fill="#55b4ff"/><rect y="78" width="300" height="52" fill="#2ea8ff"/>
+    <ellipse cx="150" cy="88" rx="110" ry="24" fill="#f2d79b" stroke="#1f2a44" stroke-width="3"/><ellipse cx="150" cy="82" rx="98" ry="18" fill="#86c95f" stroke="#1f2a44" stroke-width="3"/>
+    <circle cx="118" cy="62" r="18" fill="#ff5a5f" stroke="#1f2a44" stroke-width="3"/><circle cx="182" cy="58" r="18" fill="#3b9dff" stroke="#1f2a44" stroke-width="3"/>
+    <circle cx="112" cy="58" r="2.5" fill="#1f2a44"/><circle cx="124" cy="58" r="2.5" fill="#1f2a44"/><circle cx="176" cy="54" r="2.5" fill="#1f2a44"/><circle cx="188" cy="54" r="2.5" fill="#1f2a44"/>
+    <path d="M144 48l6-10 6 10M150 66v-6" stroke="#ffc22e" stroke-width="4"/><path d="M40 104c8-6 16-6 24 0M232 108c8-6 16-6 24 0" stroke="#fff" stroke-width="3" fill="none"/>
+  </svg>`,
   race: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
     <rect width="300" height="130" fill="#8fd0ff"/><path d="M0 70c60-20 120-18 180-6s90 8 120-4v70H0z" fill="#7cc35f"/>
     <path d="M-10 118c70-40 150-50 230-30 40 10 60 6 90-4v60H-10z" fill="#5f6b86" stroke="#1f2a44" stroke-width="3"/>

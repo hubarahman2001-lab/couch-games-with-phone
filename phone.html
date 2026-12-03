@@ -116,7 +116,7 @@ const ls = { get(k) { try { return localStorage.getItem(k); } catch (_) { return
 let myId = ls.get('pp-id'); if (!myId) { myId = Math.random().toString(36).slice(2, 10); ls.set('pp-id', myId); }
 $('#name').value = ls.get('pp-name') || '';
 $('#code').value = NET.cleanCode(q.get('r') || '');
-const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot']];
+const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot'], ['sumo', 'Sumo Island', 'star']];
 
 const I = { x: 0, y: 0, a: false, b: false, aN: 0, bN: 0, tilt: 0, useTilt: true, shk: 0 };
 let J = null, me = null, state = null, flip = ls.get('pp-flip') === '1', zero = 0, rawAngle = 0, haveTilt = false;
