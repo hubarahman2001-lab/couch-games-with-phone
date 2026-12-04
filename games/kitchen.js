@@ -75,7 +75,7 @@ function matchRecipe(parts) {
 export default {
   id: 'kitchen',
   title: 'Kitchen Rush',
-  blurb: 'Chop, cook and plate up salads, burgers and soup as a team before the orders run out.',
+  blurb: 'Cook and serve orders together before time runs out.',
   layout: 'pad',
   hint: 'Stick moves. A grabs and drops. B chops, or dashes.',
   make(ctx) {

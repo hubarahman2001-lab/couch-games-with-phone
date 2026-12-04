@@ -22,7 +22,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 export default {
   id: 'doodle',
   title: 'Doodle Guess',
-  blurb: 'Draw the secret word on your phone. Everyone else races to guess it.',
+  blurb: 'Draw a secret word. Everyone else guesses.',
   layout: 'doodle',
   hint: 'Draw or guess on your phone.',
   make(ctx) {

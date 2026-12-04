@@ -9,6 +9,8 @@ Party games for the big screen, with phones as the controllers. Open the game on
 - **Sumo Island**: bump everyone into the sea before the island shrinks. Last one standing wins.
 - **Paint Wars**: run around painting the ground your colour. Most ground after one minute wins.
 - **Doodle Guess** (2+ phones): one phone gets a secret word and draws it with a finger. The drawing appears live on the big screen and everyone else types guesses on their phones. Faster guesses score more.
+- **Dragon Boat** (workout): paddle in time with the drum. Swing your phone like an oar on every beat, or tap PADDLE. Strokes on the beat push the boat much further.
+- **Crane Tower**: take turns tapping DROP to release a floor from a swinging crane. Stack them straight; a lean too far and the tower topples. 3 misses and it's over.
 - **Animal Garden**: a co-op farm. Take seeds, plant them, water them with a can you fill at the pond, pick the crops, and feed each animal the food it asks for before sunset.
 
 ## How to play

@@ -7,7 +7,7 @@ const R0 = 17, RMIN = 6, SHRINK = 55;
 export default {
   id: 'sumo',
   title: 'Sumo Island',
-  blurb: 'Bump everyone into the sea before the island shrinks. Last one standing wins.',
+  blurb: 'Bump everyone off the shrinking island.',
   layout: 'pad',
   hint: 'Stick moves. A or B charges.',
   make(ctx) {

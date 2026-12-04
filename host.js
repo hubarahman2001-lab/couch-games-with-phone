@@ -8,10 +8,12 @@ import garden from './games/garden.js';
 import sumo from './games/sumo.js';
 import paint from './games/paint.js';
 import doodle from './games/doodle.js';
+import boat from './games/boat.js';
+import crane from './games/crane.js';
 
 const $ = s => document.querySelector(s);
-const GAMES = { race, kitchen, garden, sumo, paint, doodle };
-const ORDER = ['race', 'kitchen', 'garden', 'sumo', 'paint', 'doodle'];
+const GAMES = { race, kitchen, garden, sumo, paint, doodle, boat, crane };
+const ORDER = ['race', 'kitchen', 'garden', 'boat', 'sumo', 'paint', 'doodle', 'crane'];
 
 const stage = createStage($('#gl'));
 const tags = makeTags($('#tags'), stage.camera);
@@ -31,6 +33,7 @@ function stateFor(p) {
     t: 'state', mode: S.mode, game: S.sel, leader: leader() === p, workout: S.workout,
     layout: S.mode === 'play' && g ? g.layout : null,
     hint: S.mode === 'play' && g ? g.hint : '',
+    tap: S.mode === 'play' && g ? g.tap || '' : '',
     count: active().length,
   };
 }

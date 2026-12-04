@@ -7,7 +7,7 @@ const GW = 26, GH = 16, CELL = 2, TIME = 60;
 export default {
   id: 'paint',
   title: 'Paint Wars',
-  blurb: 'Run around painting the ground your colour. Most ground after one minute wins.',
+  blurb: 'Paint the most ground your colour in a minute.',
   layout: 'pad',
   hint: 'Stick moves. A or B dashes.',
   make(ctx) {

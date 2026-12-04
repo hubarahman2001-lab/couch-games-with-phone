@@ -45,7 +45,7 @@ function itemModel(it) {
 export default {
   id: 'garden',
   title: 'Animal Garden',
-  blurb: 'Plant, water and pick crops together, then feed the animals what they ask for before sunset.',
+  blurb: 'Grow crops and feed the animals before sunset.',
   layout: 'pad',
   hint: 'Stick moves. A picks up, plants, waters and feeds. B pets animals.',
   make(ctx) {

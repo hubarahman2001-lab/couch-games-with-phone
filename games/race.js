@@ -82,7 +82,7 @@ function nearest(S, x, z, from, span) {
 export default {
   id: 'race',
   title: 'Turbo Track',
-  blurb: 'Three laps, four cars. Tilt your phone to steer, shake it for turbo.',
+  blurb: 'Three laps. Tilt to steer, shake for turbo.',
   layout: 'race',
   hint: 'Tilt to steer. Hold GO. Shake for turbo.',
   make(ctx) {

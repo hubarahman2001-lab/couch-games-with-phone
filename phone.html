@@ -67,6 +67,9 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
 .holding svg { width: 36px; height: 36px; }
 .wait { flex: 1; display: grid; place-items: center; text-align: center; }
 .wait p { font-size: 1.4rem; font-weight: 800; margin: 0; }
+.tap { flex-direction: column; align-items: center; justify-content: center; }
+.tap-btn { width: min(70vw, 52vh, 300px); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--ink); background: radial-gradient(circle at 50% 40%, #ffffff, #fff1d6 70%); box-shadow: 0 10px 0 var(--ink), inset 0 0 0 10px var(--pc); font-size: 2.8rem; font-weight: 800; color: var(--pc); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; touch-action: none; }
+.tap-btn.down { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
 .dg { flex-direction: column; gap: 10px; }
 .dg-pane { display: none; flex: 1; flex-direction: column; gap: 10px; min-height: 0; }
 .dg-pane.on { display: flex; }
@@ -127,6 +130,7 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
     </div>
     <div class="btns"><button id="go" class="pedal go">GO<small id="goLbl">hold</small></button><button id="brake" class="pedal brake">Brake<small>and reverse</small></button></div>
   </div>
+  <div id="ctrlTap" class="ctrl tap"><button id="tapBtn" class="tap-btn">TAP</button><p id="tapTip" class="note" style="text-align:center"></p></div>
   <div id="ctrlDoodle" class="ctrl dg">
     <div id="dgDraw" class="dg-pane">
       <div class="dg-top"><span>Draw:</span> <b id="dgWord">word</b></div>
@@ -158,7 +162,7 @@ const ls = { get(k) { try { return localStorage.getItem(k); } catch (_) { return
 let myId = ls.get('pp-id'); if (!myId) { myId = Math.random().toString(36).slice(2, 10); ls.set('pp-id', myId); }
 $('#name').value = ls.get('pp-name') || '';
 $('#code').value = NET.cleanCode(q.get('r') || '');
-const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot'], ['sumo', 'Sumo Island', 'island'], ['paint', 'Paint Wars', 'brush'], ['doodle', 'Doodle Guess', 'pencil']];
+const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot'], ['sumo', 'Sumo Island', 'island'], ['paint', 'Paint Wars', 'brush'], ['doodle', 'Doodle Guess', 'pencil'], ['boat', 'Dragon Boat', 'boat'], ['crane', 'Crane Tower', 'crane']];
 
 const I = { x: 0, y: 0, a: false, b: false, aN: 0, bN: 0, tilt: 0, useTilt: true, shk: 0 };
 let J = null, me = null, state = null, flip = ls.get('pp-flip') === '1', zero = 0, rawAngle = 0, haveTilt = false;
@@ -229,7 +233,10 @@ function render() {
     const dgl = state.layout === 'doodle';
     $('#ctrlDoodle').style.display = dgl ? '' : 'none';
     $('#status').style.display = dgl ? 'none' : '';
-    if (dgl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#meter').style.display = 'none'; $('#holding').style.display = 'none'; return; }
+    if (dgl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#ctrlTap').style.display = 'none'; $('#meter').style.display = 'none'; $('#holding').style.display = 'none'; return; }
+    const tapl = state.layout === 'tap';
+    $('#ctrlTap').style.display = tapl ? '' : 'none';
+    if (tapl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#holding').style.display = 'none'; $('#meter').style.display = state.game === 'boat' ? '' : 'none'; $('#tapBtn').textContent = state.tap || 'TAP'; $('#tapTip').textContent = state.game === 'boat' ? 'Or swing the phone like a paddle on each drum beat.' : ''; $('#status').textContent = state.hint || 'Get ready…'; return; }
     const race = state.layout === 'race';
     $('#ctrlRace').style.display = race ? '' : 'none';
     $('#ctrlPad').style.display = race ? 'none' : '';
@@ -271,6 +278,7 @@ function hold(el, on, off) {
   el.addEventListener('pointerdown', down);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, up));
 }
+hold($('#tapBtn'), () => { I.a = true; I.aN++; send(true); }, () => { I.a = false; });
 hold($('#bA'), () => { I.a = true; I.aN++; send(true); }, () => { I.a = false; });
 hold($('#bB'), () => { I.b = true; I.bN++; send(true); }, () => { I.b = false; });
 hold($('#go'), () => { I.a = true; I.aN++; I.shk++; }, () => { I.a = false; });

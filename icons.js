@@ -30,6 +30,8 @@ export const ICON = {
   pencil: S(`<path d="M10 38l3-10 20-20 7 7-20 20z" fill="#ffc22e" ${O}/><path d="M33 8l7 7" ${O}/><path d="M10 38l3-10 7 7z" fill="#f3d6a8" ${O}/><path d="M28 13l7 7" stroke="#1f2a44" stroke-width="3"/>`),
   brush: S(`<path d="M30 6l12 12-14 10-8-8z" fill="#3b9dff" ${O}/><path d="M20 20l8 8c-2 8-9 13-18 12 1-9 4-16 10-20z" fill="#ff5a5f" ${O}/>`),
   island: S(`<path d="M2 34c6-3 10-3 16 0s10 3 16 0 8-3 12 0v10H2z" fill="#3b9dff" ${O}/><ellipse cx="24" cy="31" rx="16" ry="5" fill="#f2d79b" ${O}/><circle cx="19" cy="21" r="6" fill="#ff5a5f" ${O}/><circle cx="30" cy="21" r="6" fill="#3b9dff" ${O}/>`),
+  boat: S(`<path d="M4 28h40l-5 9H10z" fill="#ff5a5f" ${O}/><path d="M38 28c2-6 6-9 6-14-3 1-6 4-7 7" fill="#ff5a5f" ${O}/><path d="M14 28V18M22 28V16M30 28V18" ${O}/><path d="M2 42c5-3 9-3 14 0s9 3 14 0 9-3 16 0" fill="none" stroke="#3b9dff" stroke-width="3"/>`),
+  crane: S(`<path d="M10 44V8M10 8h32M10 14l8-6" ${O}/><path d="M34 8v12" ${O}/><rect x="27" y="20" width="14" height="10" rx="2" fill="#8cc8ff" ${O}/><rect x="24" y="32" width="18" height="10" rx="2" fill="#ffd36b" ${O}/>`),
   phone: S(`<rect x="14" y="5" width="20" height="38" rx="5" fill="#fff" ${O}/><circle cx="24" cy="37" r="2" fill="#1f2a44"/>`),
   person: S(`<circle cx="24" cy="17" r="8" fill="#fff" ${O}/><path d="M10 42c0-9 6-14 14-14s14 5 14 14z" fill="#fff" ${O}/>`),
   car: S(`<path d="M6 30l4-10c1-3 3-4 6-4h16c3 0 5 1 6 4l4 10v6H6z" fill="currentColor" ${O}/><path d="M14 18l-2 8h24l-2-8z" fill="#cfe9ff" ${O}/><circle cx="14" cy="37" r="5" fill="#1f2a44"/><circle cx="34" cy="37" r="5" fill="#1f2a44"/>`),
@@ -37,6 +39,14 @@ export const ICON = {
 
 // Bigger illustrations for the three game cards.
 export const ART = {
+  boat: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><rect width="300" height="130" fill="#9fd6ff"/><path d="M0 60l40-30 30 22 40-34 50 42 40-26 50 30 50-20v30H0z" fill="#9cc3e0"/><rect y="70" width="300" height="60" fill="#2fa6e8"/>
+    <path d="M50 92h170l-14 18H66z" fill="#ff5a5f" stroke="#1f2a44" stroke-width="3"/><path d="M218 92c8-10 20-16 20-30-10 2-18 12-22 22" fill="#ff5a5f" stroke="#1f2a44" stroke-width="3"/><circle cx="232" cy="66" r="3" fill="#1f2a44"/><path d="M50 92c-8-4-12-10-12-16 6 2 10 8 14 12" fill="#ff5a5f" stroke="#1f2a44" stroke-width="3"/>
+    <g stroke="#1f2a44" stroke-width="3"><circle cx="90" cy="80" r="7" fill="#ffd2ad"/><circle cx="125" cy="80" r="7" fill="#ffd2ad"/><circle cx="160" cy="80" r="7" fill="#ffd2ad"/><path d="M96 86l14 30M131 86l14 30M166 86l14 30"/></g>
+    <path d="M20 118c10-6 20-6 30 0M240 120c10-6 20-6 30 0" stroke="#fff" stroke-width="3" fill="none"/></svg>`,
+  crane: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><rect width="300" height="130" fill="#ffd9b8"/><rect x="0" y="0" width="300" height="70" fill="#8fd0ff"/>
+    <g stroke="#1f2a44" stroke-width="3"><path d="M60 130V16M60 16h190" fill="none"/><path d="M160 16v26" fill="none"/><rect x="140" y="42" width="44" height="22" rx="4" fill="#c7a8ff"/>
+    <rect x="118" y="108" width="64" height="22" rx="4" fill="#ff8a8a"/><rect x="122" y="86" width="64" height="22" rx="4" fill="#8cc8ff"/><rect x="116" y="64" width="64" height="22" rx="4" fill="#ffd36b"/></g>
+    <g fill="#fff3c4" stroke="#1f2a44" stroke-width="2"><rect x="128" y="113" width="10" height="10"/><rect x="146" y="113" width="10" height="10"/><rect x="164" y="113" width="10" height="10"/><rect x="132" y="91" width="10" height="10"/><rect x="150" y="91" width="10" height="10"/><rect x="168" y="91" width="10" height="10"/></g></svg>`,
   doodle: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><rect width="300" height="130" fill="#ffe9d6"/>
     <rect x="70" y="14" width="160" height="104" rx="6" fill="#fffdf8" stroke="#1f2a44" stroke-width="3" transform="rotate(-2 150 66)"/>
     <path d="M96 92c10-30 30-46 54-46s40 14 50 40" fill="none" stroke="#3b9dff" stroke-width="5"/><circle cx="150" cy="66" r="14" fill="#ffc22e" stroke="#1f2a44" stroke-width="3"/>
