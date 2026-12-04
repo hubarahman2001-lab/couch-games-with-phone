@@ -27,6 +27,9 @@ export const ICON = {
   starOff: S(`<path d="M24 5l5.6 12.2 13.3 1.5-9.9 9 2.7 13.1L24 34.2l-11.7 6.6 2.7-13.1-9.9-9 13.3-1.5z" fill="#e7ecf5" ${O}/>`),
   coin: S(`<circle cx="24" cy="24" r="16" fill="#ffc22e" ${O}/><circle cx="24" cy="24" r="10" fill="none" stroke="#e09b00" stroke-width="3"/>`),
   crown: S(`<path d="M7 34l-2-20 11 8 8-13 8 13 11-8-2 20z" fill="#ffc22e" ${O}/><rect x="7" y="34" width="34" height="6" rx="2" fill="#ffc22e" ${O}/>`),
+  pencil: S(`<path d="M10 38l3-10 20-20 7 7-20 20z" fill="#ffc22e" ${O}/><path d="M33 8l7 7" ${O}/><path d="M10 38l3-10 7 7z" fill="#f3d6a8" ${O}/><path d="M28 13l7 7" stroke="#1f2a44" stroke-width="3"/>`),
+  brush: S(`<path d="M30 6l12 12-14 10-8-8z" fill="#3b9dff" ${O}/><path d="M20 20l8 8c-2 8-9 13-18 12 1-9 4-16 10-20z" fill="#ff5a5f" ${O}/>`),
+  island: S(`<path d="M2 34c6-3 10-3 16 0s10 3 16 0 8-3 12 0v10H2z" fill="#3b9dff" ${O}/><ellipse cx="24" cy="31" rx="16" ry="5" fill="#f2d79b" ${O}/><circle cx="19" cy="21" r="6" fill="#ff5a5f" ${O}/><circle cx="30" cy="21" r="6" fill="#3b9dff" ${O}/>`),
   phone: S(`<rect x="14" y="5" width="20" height="38" rx="5" fill="#fff" ${O}/><circle cx="24" cy="37" r="2" fill="#1f2a44"/>`),
   person: S(`<circle cx="24" cy="17" r="8" fill="#fff" ${O}/><path d="M10 42c0-9 6-14 14-14s14 5 14 14z" fill="#fff" ${O}/>`),
   car: S(`<path d="M6 30l4-10c1-3 3-4 6-4h16c3 0 5 1 6 4l4 10v6H6z" fill="currentColor" ${O}/><path d="M14 18l-2 8h24l-2-8z" fill="#cfe9ff" ${O}/><circle cx="14" cy="37" r="5" fill="#1f2a44"/><circle cx="34" cy="37" r="5" fill="#1f2a44"/>`),
@@ -34,6 +37,11 @@ export const ICON = {
 
 // Bigger illustrations for the three game cards.
 export const ART = {
+  doodle: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"><rect width="300" height="130" fill="#ffe9d6"/>
+    <rect x="70" y="14" width="160" height="104" rx="6" fill="#fffdf8" stroke="#1f2a44" stroke-width="3" transform="rotate(-2 150 66)"/>
+    <path d="M96 92c10-30 30-46 54-46s40 14 50 40" fill="none" stroke="#3b9dff" stroke-width="5"/><circle cx="150" cy="66" r="14" fill="#ffc22e" stroke="#1f2a44" stroke-width="3"/>
+    <path d="M110 96h84" stroke="#22c993" stroke-width="5"/><rect x="96" y="6" width="30" height="12" fill="#ffc22e" opacity=".8" transform="rotate(-8 110 12)"/>
+    <path d="M232 104l8-22 30-30 10 10-30 30z" fill="#ff5a5f" stroke="#1f2a44" stroke-width="3"/><path d="M30 40h26M28 52h20" stroke="#ff5a5f" stroke-width="4"/><text x="34" y="34" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#1f2a44">?</text></svg>`,
   paint: `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round"><rect width="300" height="130" fill="#e9eef7"/>
     <g stroke="#1f2a44" stroke-width="3"><rect x="20" y="20" width="60" height="40" fill="#ff5a5f"/><rect x="80" y="20" width="60" height="40" fill="#3b9dff"/><rect x="140" y="20" width="60" height="40" fill="#ff5a5f"/><rect x="200" y="20" width="80" height="40" fill="#ffc22e"/>
     <rect x="20" y="60" width="80" height="50" fill="#22c993"/><rect x="100" y="60" width="60" height="50" fill="#3b9dff"/><rect x="160" y="60" width="60" height="50" fill="#ffc22e"/><rect x="220" y="60" width="60" height="50" fill="#ff5a5f"/></g>

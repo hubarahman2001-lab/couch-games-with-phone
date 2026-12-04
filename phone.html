@@ -23,6 +23,7 @@ button { font: inherit; color: inherit; }
 .card { background: #fff; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 5px 0 var(--ink); padding: 18px; }
 h1 { margin: 0; font-size: 2.3rem; line-height: 1; color: #fff; -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); }
 label { display: block; font-weight: 800; font-size: 1.05rem; margin: 10px 0 4px; }
+input { -webkit-user-select: text; user-select: text; }
 input[type=text] { width: 100%; font: inherit; font-size: 1.5rem; font-weight: 700; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 16px; outline: none; }
 input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
 #code { letter-spacing: 8px; text-transform: uppercase; text-align: center; }
@@ -66,6 +67,28 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
 .holding svg { width: 36px; height: 36px; }
 .wait { flex: 1; display: grid; place-items: center; text-align: center; }
 .wait p { font-size: 1.4rem; font-weight: 800; margin: 0; }
+.dg { flex-direction: column; gap: 10px; }
+.dg-pane { display: none; flex: 1; flex-direction: column; gap: 10px; min-height: 0; }
+.dg-pane.on { display: flex; }
+.dg-center { align-items: center; justify-content: center; text-align: center; }
+.dg-top { margin: 0; text-align: center; font-weight: 800; font-size: 1.4rem; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 2px 12px; box-shadow: 0 3px 0 var(--ink); }
+.dg-top b { color: #ff5a5f; text-transform: uppercase; letter-spacing: 1px; }
+.dg-canvas { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#dgCv { max-width: 100%; max-height: 100%; aspect-ratio: 4 / 3; background: #fffdf8; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 5px 0 var(--ink); touch-action: none; }
+.dg-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.dg-swatches { display: flex; gap: 6px; }
+.dg-swatches button { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); padding: 0; }
+.dg-swatches button.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
+.dg-sizes { display: flex; gap: 6px; }
+.sz { width: 38px; height: 38px; border-radius: 12px; border: 2.5px solid var(--ink); background: #fff; display: grid; place-items: center; padding: 0; }
+.sz.on { background: #ffc22e; }
+.sz i { display: block; border-radius: 50%; background: var(--ink); }
+.dg-mask { margin: 0; text-align: center; font-size: 2rem; font-weight: 800; letter-spacing: 4px; color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.dg-form { display: flex; gap: 8px; }
+.dg-form input { flex: 1; min-width: 0; font: inherit; font-size: 1.4rem; font-weight: 700; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 16px; outline: none; }
+.dg-form .big { width: auto; margin: 0; padding: 8px 18px; font-size: 1.3rem; }
+.dg-note { margin: 0; text-align: center; font-weight: 800; font-size: 1.3rem; min-height: 1.5em; }
+.dg-big { margin: 0; font-size: 1.8rem; font-weight: 800; }
 @media (orientation: portrait) { .ctrl { flex-direction: column; } .btns { width: 100%; max-width: none; grid-template-rows: none; grid-template-columns: 1fr 1fr; height: 38%; } .race .ctrl { flex-direction: column-reverse; } }
 </style>
 </head>
@@ -104,6 +127,25 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
     </div>
     <div class="btns"><button id="go" class="pedal go">GO<small id="goLbl">hold</small></button><button id="brake" class="pedal brake">Brake<small>and reverse</small></button></div>
   </div>
+  <div id="ctrlDoodle" class="ctrl dg">
+    <div id="dgDraw" class="dg-pane">
+      <div class="dg-top"><span>Draw:</span> <b id="dgWord">word</b></div>
+      <div class="dg-canvas"><canvas id="dgCv" width="800" height="600"></canvas></div>
+      <div class="dg-tools">
+        <div class="dg-swatches"></div>
+        <div class="dg-sizes"><button data-w="0.008" class="sz"><i style="width:6px;height:6px"></i></button><button data-w="0.016" class="sz on"><i style="width:12px;height:12px"></i></button><button data-w="0.034" class="sz"><i style="width:22px;height:22px"></i></button></div>
+        <button id="dgClear" class="chip">Clear</button><button id="dgSkip" class="chip">Skip word</button>
+      </div>
+    </div>
+    <div id="dgGuess" class="dg-pane">
+      <p class="dg-top" id="dgWho">Guess the drawing</p>
+      <p id="dgMask" class="dg-mask">_ _ _</p>
+      <form id="dgForm" class="dg-form" autocomplete="off"><input id="dgIn" type="text" maxlength="30" placeholder="Type a guess" enterkeyhint="send"><button class="big" type="submit">Guess</button></form>
+      <p id="dgNote" class="dg-note"></p>
+    </div>
+    <div id="dgSolved" class="dg-pane dg-center"><div class="card"><p class="dg-big">You got it!</p><p id="dgPts" class="note"></p></div></div>
+    <div id="dgWait" class="dg-pane dg-center"><div class="card"><p id="dgWaitMsg" class="dg-big">Get ready…</p></div></div>
+  </div>
 </section>
 
 <section id="vWait" class="view"><div class="wait"><div class="card"><p id="waitMsg">Connecting…</p><p class="note" id="waitNote"></p></div></div></section>
@@ -116,7 +158,7 @@ const ls = { get(k) { try { return localStorage.getItem(k); } catch (_) { return
 let myId = ls.get('pp-id'); if (!myId) { myId = Math.random().toString(36).slice(2, 10); ls.set('pp-id', myId); }
 $('#name').value = ls.get('pp-name') || '';
 $('#code').value = NET.cleanCode(q.get('r') || '');
-const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot'], ['sumo', 'Sumo Island', 'star'], ['paint', 'Paint Wars', 'heart']];
+const GAMES = [['race', 'Turbo Track', 'car'], ['kitchen', 'Kitchen Rush', 'soup'], ['garden', 'Animal Garden', 'carrot'], ['sumo', 'Sumo Island', 'island'], ['paint', 'Paint Wars', 'brush'], ['doodle', 'Doodle Guess', 'pencil']];
 
 const I = { x: 0, y: 0, a: false, b: false, aN: 0, bN: 0, tilt: 0, useTilt: true, shk: 0 };
 let J = null, me = null, state = null, flip = ls.get('pp-flip') === '1', zero = 0, rawAngle = 0, haveTilt = false;
@@ -173,6 +215,7 @@ function onMsg(d) {
   if (d.t === 'you') { me = d; document.documentElement.style.setProperty('--pc', d.color); document.body.classList.add('joined'); $('#meName').textContent = d.name; $('#meColor').textContent = d.colorName + ' player'; vib(60); return; }
   if (d.t === 'state') { state = d; render(); return; }
   if (d.t === 'buzz') { vib(d.ms); return; }
+  if (d.t === 'dg') { doodleRole(d); return; }
   if (d.t === 'stat') {
     $('#status').textContent = d.text;
     if (typeof d.meter === 'number') { $('#meter').style.display = ''; $('#meter i').style.width = Math.round(d.meter * 100) + '%'; }
@@ -183,6 +226,10 @@ function render() {
   if (!state) return;
   if (state.mode === 'play') {
     view('vPlay');
+    const dgl = state.layout === 'doodle';
+    $('#ctrlDoodle').style.display = dgl ? '' : 'none';
+    $('#status').style.display = dgl ? 'none' : '';
+    if (dgl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#meter').style.display = 'none'; $('#holding').style.display = 'none'; return; }
     const race = state.layout === 'race';
     $('#ctrlRace').style.display = race ? '' : 'none';
     $('#ctrlPad').style.display = race ? 'none' : '';
@@ -258,6 +305,41 @@ stick.addEventListener('pointerup', stickUp); stick.addEventListener('pointercan
 const keys = {};
 addEventListener('keydown', e => { if (e.repeat) return; keys[e.key] = 1; if (e.key === ' ' || e.key === 'j') { I.a = true; I.aN++; } if (e.key === 'k') { I.b = true; I.bN++; } });
 addEventListener('keyup', e => { keys[e.key] = 0; if (e.key === ' ' || e.key === 'j') I.a = false; if (e.key === 'k') I.b = false; });
+
+// ---------- Doodle Guess ----------
+const dgCv = $('#dgCv'), dgx = dgCv.getContext('2d');
+const PAL = ['#1f2a44', '#ff5a5f', '#3b9dff', '#22c993', '#ffc22e', '#b48cff', '#8a5a36', '#fffdf8'];
+let pen = { c: PAL[0], w: 0.016 }, drawing = false, buf = [], role = '';
+$('.dg-swatches').innerHTML = PAL.map((c, i) => `<button style="background:${c}" data-c="${c}" class="${i ? '' : 'on'}" aria-label="${i === 7 ? 'Eraser' : 'Colour'}"></button>`).join('');
+$('.dg-swatches').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pen.c = b.dataset.c; document.querySelectorAll('.dg-swatches button').forEach(x => x.classList.toggle('on', x === b)); });
+document.querySelectorAll('.sz').forEach(b => b.addEventListener('click', () => { pen.w = +b.dataset.w; document.querySelectorAll('.sz').forEach(x => x.classList.toggle('on', x === b)); }));
+function dgClearLocal() { dgx.fillStyle = '#fffdf8'; dgx.fillRect(0, 0, dgCv.width, dgCv.height); }
+dgClearLocal();
+$('#dgClear').addEventListener('click', () => { dgClearLocal(); J && J.send({ t: 'clear' }); });
+$('#dgSkip').addEventListener('click', () => J && J.send({ t: 'skip' }));
+function dgPt(e) { const r = dgCv.getBoundingClientRect(); return [Math.round(((e.clientX - r.left) / r.width) * 1000) / 1000, Math.round(((e.clientY - r.top) / r.height) * 1000) / 1000]; }
+let lastPt = null, cont = false;
+function dgFlush() { if (!buf.length) return; J && J.send({ t: 'stroke', p: buf, c: pen.c, w: pen.w, cont }); cont = true; buf = []; }
+dgCv.addEventListener('pointerdown', e => { if (role !== 'draw') return; e.preventDefault(); dgCv.setPointerCapture(e.pointerId); drawing = true; cont = false; const p = dgPt(e); lastPt = p; buf = [p]; dgx.fillStyle = pen.c; dgx.beginPath(); dgx.arc(p[0] * dgCv.width, p[1] * dgCv.height, pen.w * dgCv.width / 2, 0, 7); dgx.fill(); });
+dgCv.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  const p = dgPt(e);
+  if (lastPt && Math.hypot(p[0] - lastPt[0], p[1] - lastPt[1]) < 0.004) return;
+  dgx.strokeStyle = pen.c; dgx.lineWidth = pen.w * dgCv.width; dgx.lineCap = 'round'; dgx.lineJoin = 'round';
+  dgx.beginPath(); dgx.moveTo(lastPt[0] * dgCv.width, lastPt[1] * dgCv.height); dgx.lineTo(p[0] * dgCv.width, p[1] * dgCv.height); dgx.stroke();
+  lastPt = p; buf.push(p);
+});
+['pointerup', 'pointercancel'].forEach(t => dgCv.addEventListener(t, () => { if (!drawing) return; drawing = false; dgFlush(); }));
+setInterval(() => { if (drawing && buf.length > 1) { const keep = buf[buf.length - 1]; dgFlush(); buf = [keep]; cont = true; } }, 70);
+$('#dgForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#dgIn').value.trim(); if (!v) return; J && J.send({ t: 'guess', text: v }); $('#dgIn').value = ''; });
+function doodleRole(d) {
+  const was = role; role = d.role;
+  document.querySelectorAll('.dg-pane').forEach(x => x.classList.remove('on'));
+  if (d.role === 'draw') { $('#dgDraw').classList.add('on'); $('#dgWord').textContent = d.word; if (was !== 'draw') { dgClearLocal(); vib(120); } }
+  else if (d.role === 'guess') { $('#dgGuess').classList.add('on'); $('#dgWho').textContent = `What is ${d.drawer} drawing?`; $('#dgMask').textContent = d.mask; $('#dgNote').textContent = d.note || `${d.len} letters`; if (d.note) vib(40); }
+  else if (d.role === 'solved') { $('#dgSolved').classList.add('on'); if (d.pts) $('#dgPts').textContent = `"${d.word}" · +${d.pts} points`; }
+  else { $('#dgWait').classList.add('on'); $('#dgWaitMsg').textContent = d.text || 'Get ready…'; }
+}
 
 let lastSent = '';
 function send(force) {

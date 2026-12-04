@@ -58,15 +58,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .players-tip { margin: 10px 2px 0; color: var(--ink-soft); font-weight: 600; font-size: .95rem; line-height: 1.3; }
 @keyframes hop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
 
-.games { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); max-width: 1100px; }
-.game { position: relative; text-align: left; border: var(--edge); border-radius: 24px; background: #fff; box-shadow: var(--pop); padding: 0; overflow: hidden; transition: transform .12s; }
+.games { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); max-width: 1000px; }
+.game { position: relative; display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto 1fr auto; align-content: start; text-align: left; border: var(--edge); border-radius: 24px; background: #fff; box-shadow: var(--pop); padding: 0; overflow: hidden; transition: transform .12s; }
 .game:hover { transform: translateY(-4px) rotate(-.6deg); }
 .game.sel { outline: 5px solid var(--sun); outline-offset: 0; transform: translateY(-6px); }
-.game .art { height: clamp(70px, 8vw, 112px); display: block; border-bottom: var(--edge); }
+.game .art { grid-row: 1 / 4; height: 100%; min-height: 96px; display: block; border-right: var(--edge); }
 .game .art svg { width: 100%; height: 100%; display: block; }
-.game h3 { margin: 10px 16px 0; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.05; }
-.game p { margin: 4px 16px 14px; color: var(--ink-soft); font-weight: 600; font-size: clamp(.86rem, 1.05vw, 1rem); line-height: 1.25; }
-.game .opt { display: flex; align-items: center; gap: 8px; margin: -4px 16px 14px; font-weight: 700; font-size: .95rem; }
+.game h3 { margin: 8px 10px 0; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.05; }
+.game p { margin: 2px 10px 8px; color: var(--ink-soft); font-weight: 600; font-size: clamp(.78rem, .95vw, .92rem); line-height: 1.2; }
+.game .opt { display: flex; align-items: center; gap: 6px; margin: -4px 10px 8px; font-weight: 700; font-size: .85rem; }
 .game .opt input { width: 20px; height: 20px; accent-color: var(--mint); }
 
 /* ---------- Tags above characters ---------- */
@@ -136,3 +136,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Doodle Guess ---------- */
+.dg-paper { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%) rotate(-1.2deg); width: min(54vw, calc(64vh * 4 / 3)); aspect-ratio: 4 / 3; background: #fffdf8; border: var(--edge); border-radius: 10px; box-shadow: 0 8px 0 var(--ink), 0 18px 40px rgba(31, 42, 68, .25); }
+.dg-paper::before, .dg-paper::after { content: ''; position: absolute; top: -14px; width: 70px; height: 26px; background: rgba(255, 194, 46, .75); border: 2px solid rgba(31, 42, 68, .25); transform: rotate(-6deg); }
+.dg-paper::before { left: 18px; } .dg-paper::after { right: 18px; transform: rotate(5deg); }
+.dg-paper canvas { width: 100%; height: 100%; display: block; border-radius: 8px; }
+.dg-who { position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%); white-space: nowrap; font-weight: 800; font-size: 1.3rem; background: #fff; border: var(--edge); border-radius: 14px; padding: 0 14px; box-shadow: 0 3px 0 var(--ink); }
+.hud .dg-word { top: 82px; left: 50%; transform: translateX(-50%); font-size: 1.7rem; letter-spacing: 3px; white-space: nowrap; }
+.hud .dg-board { top: 16px; left: 16px; }
+.race-row.dg-drawing { background: color-mix(in srgb, var(--pc) 22%, white); }
+.race-row .pos svg { width: 22px; height: 22px; }
+.dg-feed { position: absolute; right: 16px; top: 16px; width: min(260px, 22vw); display: grid; gap: 8px; }
+.dg-msg { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 4px 12px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 3px 0 var(--ink); animation: drop .35s cubic-bezier(.3, 1.6, .5, 1); overflow-wrap: anywhere; }
+.dg-msg.dg-good { background: #d9f7ea; }
+.dg-msg.dg-word-was { background: #fff3c4; }

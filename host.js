@@ -7,10 +7,11 @@ import kitchen from './games/kitchen.js';
 import garden from './games/garden.js';
 import sumo from './games/sumo.js';
 import paint from './games/paint.js';
+import doodle from './games/doodle.js';
 
 const $ = s => document.querySelector(s);
-const GAMES = { race, kitchen, garden, sumo, paint };
-const ORDER = ['race', 'kitchen', 'garden', 'sumo', 'paint'];
+const GAMES = { race, kitchen, garden, sumo, paint, doodle };
+const ORDER = ['race', 'kitchen', 'garden', 'sumo', 'paint', 'doodle'];
 
 const stage = createStage($('#gl'));
 const tags = makeTags($('#tags'), stage.camera);
@@ -69,6 +70,7 @@ function onData(conn, d) {
     }
     return;
   }
+  if (S.mode === 'play' && S.game && S.game.msg && ['stroke', 'clear', 'guess', 'skip'].includes(d.t)) { S.game.msg(p, d); return; }
   const isLead = leader() === p;
   if (d.t === 'pick' && isLead && GAMES[d.g] && S.mode !== 'play') { S.sel = d.g; renderCards(); syncPhones(); SFX.pop(); }
   if (d.t === 'cmd' && isLead) {
@@ -244,7 +246,7 @@ function startGame(id) {
   $('#hud').classList.add('on');
   $('#quitBtn').classList.remove('hidden');
   active().forEach(p => { p.input.x = 0; p.input.y = 0; });
-  const ctx = { stage, tags, hud: $('#hud'), players: active(), banner, buzz, status, finish, workout: S.workout, SFX };
+  const ctx = { stage, tags, hud: $('#hud'), players: active(), banner, buzz, status, finish, workout: S.workout, SFX, send: (p, m) => S.net && S.net.send(p.conn, m) };
   S.game = GAMES[id].make(ctx);
   fx = S.game.fx || fx;
   syncPhones();

@@ -6,6 +6,9 @@ Party games for the big screen, with phones as the controllers. Open the game on
 
 - **Turbo Track**: a race of 3 laps with 4 toy cars (CPU cars fill the empty seats). Tilt the phone to steer, hold GO, and shake the phone to fill your turbo. Turn on **Workout race** and the car only moves while you run on the spot.
 - **Kitchen Rush**: a co-op cooking game. Chop lettuce and tomatoes, fry burgers and make tomato soup, then plate the food and serve it before the orders run out.
+- **Sumo Island**: bump everyone into the sea before the island shrinks. Last one standing wins.
+- **Paint Wars**: run around painting the ground your colour. Most ground after one minute wins.
+- **Doodle Guess** (2+ phones): one phone gets a secret word and draws it with a finger. The drawing appears live on the big screen and everyone else types guesses on their phones. Faster guesses score more.
 - **Animal Garden**: a co-op farm. Take seeds, plant them, water them with a can you fill at the pond, pick the crops, and feed each animal the food it asks for before sunset.
 
 ## How to play
