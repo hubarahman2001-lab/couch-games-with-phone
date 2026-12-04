@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Hand-drawn style SVG icons (no emoji), shared by the TV and phone pages.
 const S = (body, vb = '0 0 48 48') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
 const O = 'stroke="#1f2a44" stroke-width="3"';

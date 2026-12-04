@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Sumo Island: bump everyone off a shrinking island. Last one standing wins.
 import { THREE, COLORS, cyl, ball, rock, tree, cloud, person, makeFx, clamp, lerp, rand, at } from '../kit.js';
 

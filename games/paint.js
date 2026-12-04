@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Paint Wars: roll around painting the ground your colour. Most ground after 60 seconds wins.
 import { THREE, COLORS, rbox, cloud, person, makeFx, clamp, lerp, rand, at } from '../kit.js';
 

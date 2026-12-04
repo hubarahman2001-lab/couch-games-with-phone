@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Dragon Boat: paddle in time with the drum. Swing your phone (or tap PADDLE) on the beat.
 import { THREE, COLORS, rbox, box, cyl, ball, cone, at, group, mat, tree, pine, rock, cloud, makeFx, clamp, lerp, rand, pick } from '../kit.js';
 

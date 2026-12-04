@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Turbo Track: up to 4 phones race toy cars round a sunny track. Tilt to steer.
 import { THREE, COLORS, rbox, box, cyl, ball, at, group, mat, ground, tufts, tree, pine, bush, rock, flower, cloud, makeFx, clamp, lerp, rand, pick, angLerp } from '../kit.js';
 import { ICON } from '../icons.js';

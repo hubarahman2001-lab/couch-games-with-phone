@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Crane Tower: take turns dropping floors from a swinging crane. Build as high as you can together.
 import { THREE, rbox, box, cyl, ball, at, group, mat, cloud, makeFx, clamp, lerp, rand, pick, easeOutBack } from '../kit.js';
 import { ICON } from '../icons.js';

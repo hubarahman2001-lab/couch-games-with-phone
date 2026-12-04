@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Animal Garden: grow crops together and keep the animals happy until sunset.
 import { THREE, rbox, box, cyl, ball, blob, cone, at, group, mat, ground, tufts, tree, pine, bush, rock, flower, cloud, person, chicken, cow, pig, bunny, makeFx, clamp, lerp, rand, pick } from '../kit.js';
 import { ICON } from '../icons.js';

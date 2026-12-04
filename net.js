@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Shared networking for the TV (host) and the phones.
 // Uses the free PeerJS broker to find each other, then talks directly (WebRTC).
 // Add ?peerhost=host:port to the address to use a local PeerServer for testing.

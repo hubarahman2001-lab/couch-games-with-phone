@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Doodle Guess: one phone draws a secret word, everyone else guesses on their phones.
 import { THREE, rbox, box, cyl, ball, cone, at, group, mat, bush, flower, makeFx, rand, pick } from '../kit.js';
 import { ICON } from '../icons.js';

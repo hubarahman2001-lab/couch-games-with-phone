@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Shared walking on a tile grid, used by Kitchen Rush and Animal Garden.
 import { lerp, clamp, angLerp } from '../kit.js';
 

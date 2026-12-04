@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // Kitchen Rush: work together to cook and serve orders before time runs out.
 import { THREE, rbox, box, cyl, ball, blob, cone, at, group, mat, ground, tufts, tree, pine, bush, flower, cloud, person, makeFx, clamp, lerp, rand, pick, angLerp, easeOutBack } from '../kit.js';
 import { ICON } from '../icons.js';

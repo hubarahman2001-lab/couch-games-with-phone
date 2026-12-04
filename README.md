@@ -36,3 +36,9 @@ The phone controls:
   - `net.js`: the connection code
 
 For local testing, add `?peerhost=127.0.0.1:9000` to both pages to use your own PeerServer.
+
+## Copyright
+
+© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
+
+This is not open source. See [LICENSE](LICENSE).

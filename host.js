@@ -1,3 +1,4 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
 // The TV / laptop side: room, lobby, players, game loop, results.
 import { THREE, createStage, COLORS, makeFx, makeTags, SFX, clamp, rand, ground, tree, pine, bush, rock, flower, cloud, chicken, pig, at, cyl } from './kit.js';
 import { ICON, ART } from './icons.js';
