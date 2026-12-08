@@ -8,9 +8,17 @@
 
   function peerOpts() {
     const q = new URLSearchParams(location.search).get('peerhost');
-    if (!q) return { debug: 0 };
-    const [host, port] = q.split(':');
-    return { host, port: +port || 9000, path: '/', secure: false, debug: 0 };
+    if (q) { const [host, port] = q.split(':'); return { host, port: +port || 9000, path: '/', secure: false, debug: 0 }; }
+    // STUN finds a direct path between the two phones; the free public TURN relays
+    // the link when the network blocks phone-to-phone traffic (office/guest wifi,
+    // strict mobile data). The openrelayproject login is a public free demo one.
+    return { debug: 0, config: { iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+    ] } };
   }
   function makeCode() {
     let s = '';
@@ -53,16 +61,23 @@
   function join(code, handlers) {
     const peer = new Peer(PREFIX + 'p-' + Math.random().toString(36).slice(2, 12), peerOpts());
     const J = { peer, conn: null };
-    peer.on('open', () => {
+    let tries = 0, opened = false;
+    function tryConnect() {
       const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
       J.conn = conn;
-      const t = setTimeout(() => { if (!conn.open) handlers.error && handlers.error({ type: 'timeout' }); }, 12000);
-      conn.on('open', () => { clearTimeout(t); handlers.open && handlers.open(); });
+      const t = setTimeout(() => { if (!opened) retry({ type: 'timeout' }); }, 8000);
+      conn.on('open', () => { clearTimeout(t); opened = true; handlers.open && handlers.open(); });
       conn.on('data', d => handlers.data && handlers.data(d));
-      conn.on('close', () => handlers.close && handlers.close());
-      conn.on('error', () => handlers.close && handlers.close());
-    });
-    peer.on('error', e => handlers.error && handlers.error(e));
+      conn.on('close', () => { if (opened) handlers.close && handlers.close(); });
+      conn.on('error', () => { clearTimeout(t); opened ? handlers.close && handlers.close() : retry({ type: 'peer-unavailable' }); });
+    }
+    function retry(e) {
+      if (opened) return;
+      if (tries++ < 3) { setTimeout(tryConnect, 1200); return; }
+      handlers.error && handlers.error(e);
+    }
+    peer.on('open', tryConnect);
+    peer.on('error', e => { if (opened) return; e.type === 'peer-unavailable' ? retry(e) : handlers.error && handlers.error(e); });
     J.send = msg => { try { if (J.conn && J.conn.open) J.conn.send(msg); } catch (_) {} };
     return J;
   }
