@@ -1,0 +1,9 @@
+# Always serve the latest app code, never a stale cached copy.
+/net.js
+  Cache-Control: no-cache
+/host.js
+  Cache-Control: no-cache
+/kit.js
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
