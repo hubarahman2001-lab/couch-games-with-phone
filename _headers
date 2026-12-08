@@ -1,6 +1,8 @@
 # Always serve the latest app code, never a stale cached copy.
 /net.js
   Cache-Control: no-cache
+/firebase-config.js
+  Cache-Control: no-cache
 /host.js
   Cache-Control: no-cache
 /kit.js

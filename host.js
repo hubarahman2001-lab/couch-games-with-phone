@@ -296,7 +296,7 @@ buildLobby();
 renderSlots();
 renderCards();
 requestAnimationFrame(loop);
-if (window.Peer && window.NET) {
+if (window.NET) {
   S.net = NET.host({
     ready: showRoom,
     data: onData,
