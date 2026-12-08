@@ -10,7 +10,7 @@
 window.FIREBASE_CONFIG = {
   apiKey: 'AIzaSyA8ISxlSKnww7sc4-ncXC85KhIlE2y7W4g',
   authDomain: 'watched-trackewatch-trackerr.firebaseapp.com',
-  databaseURL: 'https://watched-trackewatch-trackerr-default-rtdb.firebaseio.com',
+  databaseURL: 'https://watched-trackewatch-trackerr-default-rtdb.europe-west1.firebasedatabase.app',
   projectId: 'watched-trackewatch-trackerr',
   storageBucket: 'watched-trackewatch-trackerr.firebasestorage.app',
   messagingSenderId: '252564349027',
