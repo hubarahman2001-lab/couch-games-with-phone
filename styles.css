@@ -161,3 +161,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .crane-turn:empty { display: none; }
 .crane-turn span { color: var(--pc); -webkit-text-stroke: .6px var(--ink); }
 html,body{touch-action:manipulation}
+
+/* no visible scroll bars (scrolling still works) */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
