@@ -1,5 +1,3 @@
-**Live → [https://hubarahman2001-lab.github.io/couch-games-with-phone/](https://hubarahman2001-lab.github.io/couch-games-with-phone/)**
-
 # Phone Party
 
 Party games for the big screen, with phones as the controllers. Open the game on a TV or laptop, and everyone scans the QR code with their phone. No app, no sign-up, nothing to install.
