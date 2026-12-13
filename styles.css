@@ -41,6 +41,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .join-lead { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
 .join-or { margin: 6px 0 10px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
 .join-or b { color: var(--ink); word-break: break-all; }
+.join-link { color: var(--sky); font-weight: 800; text-decoration: underline; word-break: break-all; cursor: pointer; }
 .code { display: flex; gap: 8px; }
 .code span { width: clamp(46px, 4.6vw, 62px); height: clamp(56px, 5.6vw, 74px); display: grid; place-items: center; border: var(--edge); border-radius: 14px; background: var(--sun); font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 800; box-shadow: 0 4px 0 var(--ink); }
 .code span:nth-child(2n) { transform: rotate(3deg); }

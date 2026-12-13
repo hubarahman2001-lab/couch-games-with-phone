@@ -138,7 +138,7 @@ function showRoom(code) {
   u.searchParams.set('r', code);
   $('#code').innerHTML = [...code].map(c => `<span>${c}</span>`).join('');
   const short = joinUrl().href.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
-  $('#joinUrl').textContent = short;
+  $('#joinUrl').textContent = short; $('#joinUrl').href = joinUrl().href;
   $('#netState').textContent = 'Room open. Phones can join now.';
   $('#netState').classList.remove('bad');
   try {
