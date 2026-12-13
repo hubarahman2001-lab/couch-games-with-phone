@@ -91,6 +91,7 @@ function onLeave(conn) {
   if (!p) return;
   if (S.mode === 'play') { p.gone = true; p.input = blankInput(); return; }
   p.gone = true;
+  renderSlots();
   clearTimeout(p.dropT);
   p.dropT = setTimeout(() => { if (players[p.slot] === p) { players[p.slot] = null; renderSlots(); lobbyCars(); syncPhones(); } }, 8000);
 }
@@ -103,10 +104,10 @@ function renderSlots() {
   ol.innerHTML = '';
   players.forEach((p, i) => {
     const li = document.createElement('li');
-    li.className = 'slot' + (p ? ' on' : '') + (p && !shownSlots.has(i) ? ' pop' : '');
+    li.className = 'slot' + (p ? ' on' : '') + (p && !shownSlots.has(i) ? ' pop' : '') + (p && p.gone ? ' reco' : '');
     li.style.setProperty('--pc', COLORS[i].hex);
     li.innerHTML = p
-      ? `<span class="dot">${PERSON}</span><span>${p.name}</span>${i === leader()?.slot ? `<span class="crown" title="Picks the game">${ICON.crown}</span>` : ''}`
+      ? `<span class="dot">${PERSON}</span><span>${p.name}</span>${p.gone ? '<span class="reco-tag">reconnecting…</span>' : (i === leader()?.slot ? `<span class="crown" title="Picks the game">${ICON.crown}</span>` : '')}`
       : `<span class="dot"></span><span>Waiting for player ${i + 1}</span>`;
     ol.appendChild(li);
   });
