@@ -97,18 +97,20 @@ function onLeave(conn) {
 
 // ---------------- lobby UI ----------------
 const PERSON = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="#fff" stroke="#1f2a44" stroke-width="2"/><path d="M4.5 21c0-4.4 3.4-7 7.5-7s7.5 2.6 7.5 7z" fill="#fff" stroke="#1f2a44" stroke-width="2"/></svg>`;
+let shownSlots = new Set();
 function renderSlots() {
   const ol = $('#slots');
   ol.innerHTML = '';
   players.forEach((p, i) => {
     const li = document.createElement('li');
-    li.className = 'slot' + (p ? ' on' : '');
+    li.className = 'slot' + (p ? ' on' : '') + (p && !shownSlots.has(i) ? ' pop' : '');
     li.style.setProperty('--pc', COLORS[i].hex);
     li.innerHTML = p
       ? `<span class="dot">${PERSON}</span><span>${p.name}</span>${i === leader()?.slot ? `<span class="crown" title="Picks the game">${ICON.crown}</span>` : ''}`
       : `<span class="dot"></span><span>Waiting for player ${i + 1}</span>`;
     ol.appendChild(li);
   });
+  shownSlots = new Set(players.flatMap((p, i) => p ? [i] : []));
 }
 function renderCards() {
   const box = $('#gameCards');
