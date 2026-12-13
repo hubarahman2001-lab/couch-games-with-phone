@@ -51,6 +51,7 @@ function onData(conn, d) {
     if (slot < 0) slot = players.findIndex(q => !q);
     if (slot < 0) { S.net.send(conn, { t: 'full' }); return; }
     const old = players[slot];
+    if (old && old.dropT) clearTimeout(old.dropT);
     p = players[slot] = { slot, id: d.id, name, conn, color: COLORS[slot], input: old ? old.input : blankInput(), gone: false };
     S.net.send(conn, { t: 'you', slot, name, color: COLORS[slot].hex, colorName: COLORS[slot].name });
     SFX.join();
@@ -89,8 +90,9 @@ function onLeave(conn) {
   const p = active().find(q => q.conn === conn);
   if (!p) return;
   if (S.mode === 'play') { p.gone = true; p.input = blankInput(); return; }
-  players[p.slot] = null;
-  renderSlots(); lobbyCars(); syncPhones();
+  p.gone = true;
+  clearTimeout(p.dropT);
+  p.dropT = setTimeout(() => { if (players[p.slot] === p) { players[p.slot] = null; renderSlots(); lobbyCars(); syncPhones(); } }, 8000);
 }
 
 // ---------------- lobby UI ----------------
