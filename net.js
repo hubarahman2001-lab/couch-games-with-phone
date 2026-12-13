@@ -16,12 +16,12 @@
   function cleanCode(c) { return (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').slice(0, 5); }
 
   // ---------- TV side ----------
-  function host(handlers) {
+  function host(handlers, prefer) {
     const H = { code: null, room: null, conns: new Map() };
     if (bad) { setTimeout(() => handlers.error && handlers.error({ type: 'noconfig' }), 0); return H; }
     let tries = 0;
-    function claim() {
-      const code = makeCode();
+    function claim(want) {
+      const code = want || makeCode();
       const room = db.ref('rooms/' + code);
       // Atomically grab a free code, so two big screens never clash.
       room.child('open').transaction(
@@ -47,7 +47,7 @@
         }
       );
     }
-    claim();
+    claim(prefer && cleanCode(prefer).length === 5 ? cleanCode(prefer) : undefined);
     H.send = (conn, msg) => { try { if (conn && conn.open && H.room) H.room.child('players/' + conn.peer + '/down').push(msg); } catch (_) {} };
     H.all = msg => H.conns.forEach(c => H.send(c, msg));
     return H;

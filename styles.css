@@ -65,6 +65,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slot.reco { opacity: .6; }
 .reco-tag { margin-left: auto; font-size: .85rem; font-weight: 700; color: var(--ink-soft); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
+.ready-tag { margin-left: auto; font-size: .85rem; font-weight: 800; color: var(--mint); }
+.min-badge { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 800; color: var(--ink); background: color-mix(in srgb, var(--sky) 22%, white); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 9px; }
+.standings { margin-top: 14px; border-top: 2px dashed var(--ink); padding-top: 10px; text-align: left; }
+.standings h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.st-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-weight: 700; }
+.st-n { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .9rem; flex: none; }
+.st-name { flex: 1; border-left: 5px solid var(--pc); padding-left: 8px; }
+.st-pts { font-weight: 800; }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.icon-btn.on { background: var(--sun); color: var(--ink); }
 .players-tip { margin: 10px 2px 0; color: var(--ink-soft); font-weight: 600; font-size: .95rem; line-height: 1.3; }
 @keyframes hop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
 

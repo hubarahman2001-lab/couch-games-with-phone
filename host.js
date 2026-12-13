@@ -13,6 +13,8 @@ import boat from './games/boat.js';
 import crane from './games/crane.js';
 
 const $ = s => document.querySelector(s);
+const ls = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+const MIN = { race: 1, kitchen: 1, garden: 1, boat: 1, sumo: 2, paint: 2, doodle: 2, crane: 1 };
 const GAMES = { race, kitchen, garden, sumo, paint, doodle, boat, crane };
 const ORDER = ['race', 'kitchen', 'garden', 'boat', 'sumo', 'paint', 'doodle', 'crane'];
 
@@ -21,7 +23,7 @@ const tags = makeTags($('#tags'), stage.camera);
 let fx = null;
 
 const players = [null, null, null, null];
-const S = { mode: 'lobby', sel: 'race', workout: false, game: null, room: null, net: null, lastResult: null };
+const S = { mode: 'lobby', sel: 'race', workout: false, game: null, room: null, net: null, lastResult: null, scores: {}, countdown: false };
 
 // ---------------- players ----------------
 function active() { return players.filter(p => p); }
@@ -41,6 +43,15 @@ function stateFor(p) {
 function syncPhones() { active().forEach(p => S.net && S.net.send(p.conn, stateFor(p))); }
 function buzz(p, ms = 40) { if (p && S.net) S.net.send(p.conn, { t: 'buzz', ms }); }
 function status(p, text, extra) { if (p && S.net) S.net.send(p.conn, Object.assign({ t: 'stat', text }, extra || {})); }
+function addScore(p, n) { const s = S.scores[p.id] || (S.scores[p.id] = { name: p.name, pts: 0, hex: p.color.hex }); s.pts += n; s.name = p.name; s.hex = p.color.hex; saveScores(); }
+function saveScores() { if (S.room) ls.set('pp-scores-' + S.room, JSON.stringify(S.scores)); }
+function loadScores() { try { S.scores = JSON.parse(ls.get('pp-scores-' + S.room)) || {}; } catch (_) { S.scores = {}; } }
+function standingsHtml() { const st = Object.values(S.scores).sort((a, b) => b.pts - a.pts); if (!st.length) return ''; return `<div class="standings"><h4>Session standings</h4>${st.map((s, i) => `<div class="st-row"><span class="st-n">${i + 1}</span><span class="st-name" style="--pc:${s.hex}">${s.name}</span><span class="st-pts">${s.pts}</span></div>`).join('')}</div>`; }
+function confetti() { const cv = $('#confetti'); if (!cv) return; const x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight; const cols = ['#ffc22e', '#ff5a5f', '#3b9dff', '#22c993', '#b48cff']; const P = Array.from({ length: 90 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.4, vx: rand(-50, 50), vy: rand(70, 200), r: rand(6, 12), c: cols[Math.floor(Math.random() * cols.length)], a: rand(0, 6.28), va: rand(-7, 7) })); const t0 = performance.now(); let lt = t0; (function fr(now) { const dt = Math.min(0.05, (now - lt) / 1000); lt = now; x.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 240 * dt; p.a += p.va * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); x.restore(); }); if (now - t0 < 2800) requestAnimationFrame(fr); else x.clearRect(0, 0, cv.width, cv.height); })(performance.now()); }
+let wakeLock = null;
+async function keepAwake() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+const MUSIC = { on: false, want: false, timer: null, step: 0, notes: [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33], voice(a, f, d, v, type) { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05); }, start() { if (this.on) return; const a = SFX.ctx(); if (!a) return; this.on = true; this.timer = setInterval(() => { const a2 = SFX.ctx(); if (!a2) return; const f = this.notes[this.step % this.notes.length]; this.voice(a2, f, 0.5, 0.04); if (this.step % 4 === 0) this.voice(a2, f / 2, 0.9, 0.035, 'sine'); this.step++; }, 430); }, stop() { this.on = false; clearInterval(this.timer); this.timer = null; } };
 
 function onData(conn, d) {
   if (!d || typeof d !== 'object') return;
@@ -69,13 +80,14 @@ function onData(conn, d) {
     i.a = !!d.a; i.b = !!d.b; i.aN = d.aN | 0; i.bN = d.bN | 0;
     if (typeof d.tilt === 'number') { i.tilt = clamp(d.tilt, -1, 1); i.hasTilt = !!d.useTilt; }
     if (typeof d.shk === 'number') { if (d.shk > i.shk && S.game && S.game.shake) S.game.shake(p, d.shk - i.shk); i.shk = d.shk; }
-    if (S.mode === 'play' && S.game) {
+    if (S.mode === 'play' && S.game && !S.countdown) {
       if (aPress && S.game.press) S.game.press(p, 'a');
       if (bPress && S.game.press) S.game.press(p, 'b');
     }
     return;
   }
   if (S.mode === 'play' && S.game && S.game.msg && ['stroke', 'clear', 'guess', 'skip'].includes(d.t)) { S.game.msg(p, d); return; }
+  if (d.t === 'ready') { p.ready = !!d.v; renderSlots(); syncPhones(); return; }
   const isLead = leader() === p;
   if (d.t === 'pick' && isLead && GAMES[d.g] && S.mode !== 'play') { S.sel = d.g; renderCards(); syncPhones(); SFX.pop(); }
   if (d.t === 'cmd' && isLead) {
@@ -107,7 +119,7 @@ function renderSlots() {
     li.className = 'slot' + (p ? ' on' : '') + (p && !shownSlots.has(i) ? ' pop' : '') + (p && p.gone ? ' reco' : '');
     li.style.setProperty('--pc', COLORS[i].hex);
     li.innerHTML = p
-      ? `<span class="dot">${PERSON}</span><span>${p.name}</span>${p.gone ? '<span class="reco-tag">reconnecting…</span>' : (i === leader()?.slot ? `<span class="crown" title="Picks the game">${ICON.crown}</span>` : '')}`
+      ? `<span class="dot">${PERSON}</span><span>${p.name}</span>${p.gone ? '<span class="reco-tag">reconnecting…</span>' : (i === leader()?.slot ? `<span class="crown" title="Picks the game">${ICON.crown}</span>` : (p.ready ? '<span class="ready-tag">ready</span>' : ''))}`
       : `<span class="dot"></span><span>Waiting for player ${i + 1}</span>`;
     ol.appendChild(li);
   });
@@ -120,7 +132,7 @@ function renderCards() {
     const g = GAMES[id];
     const b = document.createElement('button');
     b.className = 'game' + (S.sel === id ? ' sel' : '');
-    b.innerHTML = `<span class="art">${ART[id]}</span><h3>${g.title}</h3><p>${g.blurb}</p>` +
+    b.innerHTML = `<span class="art">${ART[id]}</span><h3>${g.title}</h3><p>${g.blurb}</p>${MIN[id] > 1 ? `<span class="min-badge">Needs ${MIN[id]}+ players</span>` : ''}` +
       (id === 'race' ? `<label class="opt"><input type="checkbox" ${S.workout ? 'checked' : ''}> Workout race</label>` : '');
     b.addEventListener('click', e => {
       if (e.target.closest('label')) return;
@@ -139,6 +151,8 @@ function joinUrl() {
 }
 function showRoom(code) {
   S.room = code;
+  ls.set('pp-host-room', code);
+  loadScores();
   const u = joinUrl();
   u.searchParams.set('r', code);
   $('#code').innerHTML = [...code].map(c => `<span>${c}</span>`).join('');
@@ -230,6 +244,8 @@ function toLobby() {
   $('#quitBtn').classList.add('hidden');
   // drop players who left during the game
   players.forEach((p, i) => { if (p && p.gone) players[i] = null; });
+  active().forEach(p => p.ready = false);
+  if (MUSIC.want) MUSIC.start();
   buildLobby();
   show('#lobby');
   renderSlots(); renderCards(); syncPhones();
@@ -249,6 +265,10 @@ function banner(text, small = false) {
 }
 function startGame(id) {
   if (!active().length) { $('#netState').textContent = 'Join with a phone first, then start.'; return; }
+  if (active().length < (MIN[id] || 1)) { $('#netState').textContent = GAMES[id].title + ' needs ' + MIN[id] + ' or more players.'; return; }
+  const notReady = active().filter(p => leader() !== p && !p.ready);
+  if (notReady.length) { $('#netState').textContent = 'Waiting for everyone to tap Ready (' + (active().length - 1 - notReady.length) + '/' + (active().length - 1) + ').'; return; }
+  MUSIC.stop();
   disposeGame();
   S.gameId = id; S.sel = id; S.mode = 'play';
   show(null);
@@ -259,6 +279,8 @@ function startGame(id) {
   S.game = GAMES[id].make(ctx);
   fx = S.game.fx || fx;
   syncPhones();
+  S.countdown = true;
+  ['3', '2', '1', 'Go!'].forEach((s, i) => setTimeout(() => { if (S.mode !== 'play' || S.gameId !== id) return; banner(s); if (i < 3) SFX.tick(); else { SFX.go(); S.countdown = false; } }, i * 700));
 }
 function finish(res) {
   if (S.mode !== 'play') return;
@@ -270,8 +292,10 @@ function finish(res) {
   if (res.stars != null) html += `<div class="stars">${[0, 1, 2].map(i => i < res.stars ? ICON.star.replace('<svg', `<svg class="on" style="animation-delay:${0.25 + i * 0.25}s"`) : ICON.starOff).join('')}</div>`;
   if (res.big) html += `<p class="res-big">${res.big}</p>`;
   if (res.rows) html += `<div class="podium">${res.rows.map(r => `<div class="row" style="--pc:${r.p.color.hex}"><span class="n">${r.n}</span>${r.p.name}<span class="v">${r.v || ''}</span></div>`).join('')}</div>`;
+  if (res.rows) res.rows.forEach((r, i) => r.p && addScore(r.p, [5, 3, 2, 1][i] || 0));
+  html += standingsHtml();
   $('#resBody').innerHTML = html;
-  setTimeout(() => { if (S.mode === 'results') { show('#results'); syncPhones(); } }, 1600);
+  setTimeout(() => { if (S.mode === 'results') { show('#results'); syncPhones(); if (res.rows || (res.stars != null && res.stars >= 2)) confetti(); } }, 1600);
   SFX.win();
 }
 
@@ -280,8 +304,9 @@ $('#againBtn').addEventListener('click', () => startGame(S.gameId));
 $('#menuBtn').addEventListener('click', toLobby);
 $('#quitBtn').addEventListener('click', toLobby);
 $('#soundBtn').addEventListener('click', e => { SFX.on = !SFX.on; e.currentTarget.classList.toggle('off', !SFX.on); });
+$('#musicBtn').addEventListener('click', e => { MUSIC.want = !MUSIC.want; e.currentTarget.classList.toggle('on', MUSIC.want); if (MUSIC.want) MUSIC.start(); else MUSIC.stop(); });
 $('#fsBtn').addEventListener('click', () => { const d = document; if (!d.fullscreenElement) d.documentElement.requestFullscreen?.(); else d.exitFullscreen?.(); });
-document.addEventListener('pointerdown', () => SFX.ctx(), { once: true });
+document.addEventListener('pointerdown', () => { SFX.ctx(); keepAwake(); }, { once: true });
 
 // ---------------- loop ----------------
 let last = performance.now();
@@ -307,10 +332,10 @@ if (window.NET) {
     data: onData,
     leave: onLeave,
     error: e => { $('#netState').textContent = 'Could not open a room (' + (e.type || 'network') + '). Check the internet and reload.'; $('#netState').classList.add('bad'); },
-  });
+  }, ls.get('pp-host-room'));
 } else {
   $('#netState').textContent = 'Could not load the connection helper. Check the internet and reload.';
   $('#netState').classList.add('bad');
 }
 // For testing: window.PP lets a script add fake players without phones.
-window.PP = { S, players, onData, startGame, toLobby };
+window.PP = { S, players, onData, startGame, toLobby, finish, MUSIC };
