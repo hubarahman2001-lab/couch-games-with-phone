@@ -46,7 +46,7 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
 .status { text-align: center; font-weight: 800; font-size: 1.3rem; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 4px 12px; box-shadow: 0 3px 0 var(--ink); align-self: center; max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meter { height: 12px; width: min(260px, 70%); align-self: center; margin-top: 8px; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
 .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffc22e, #ff5a5f); transition: width .2s; }
-.ctrl { flex: 1; display: flex; align-items: stretch; gap: 16px; margin-top: 12px; min-height: 0; }
+.ctrl { flex: 1; display: flex; flex-direction: row-reverse; align-items: stretch; gap: 16px; margin-top: 12px; min-height: 0; }
 .stick { flex: 1; position: relative; border-radius: 28px; background: rgba(255, 255, 255, .35); border: 3px dashed rgba(31, 42, 68, .35); }
 .stick .base { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 3px solid var(--ink); background: rgba(255, 255, 255, .7); display: none; }
 .stick .knob { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; border: 3px solid var(--ink); background: var(--pc); box-shadow: 0 4px 0 var(--ink); display: none; }
@@ -95,9 +95,19 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
 .dg-note { margin: 0; text-align: center; font-weight: 800; font-size: 1.3rem; min-height: 1.5em; }
 .dg-big { margin: 0; font-size: 1.8rem; font-weight: 800; }
 @media (orientation: portrait) { .ctrl { flex-direction: column; } .btns { width: 100%; max-width: none; grid-template-rows: none; grid-template-columns: 1fr 1fr; height: 38%; } .race .ctrl { flex-direction: column-reverse; } }
+#rotateHint { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; text-align: center; background: #8fd0ff; padding: 30px; }
+@media (orientation: portrait) { body.land #rotateHint { display: grid; } }
+.rot-card { display: grid; gap: 20px; justify-items: center; }
+.rot-card p { font-weight: 800; font-size: 1.6rem; margin: 0; max-width: 320px; color: var(--ink); }
+.rot-ph { width: 112px; height: 112px; transform-origin: 50% 50%; animation: rotwiggle 2s ease-in-out infinite; }
+@keyframes rotwiggle { 0%, 50% { transform: rotate(0); } 78%, 100% { transform: rotate(-90deg); } }
 </style>
 </head>
 <body>
+<div id="rotateHint"><div class="rot-card">
+  <svg class="rot-ph" viewBox="0 0 48 48" fill="none"><rect x="15" y="4" width="18" height="40" rx="5" fill="#fff" stroke="#1f2a44" stroke-width="2.6"/><rect x="18" y="9" width="12" height="26" rx="2" fill="#8fd0ff"/><circle cx="24" cy="39.5" r="1.8" fill="#1f2a44"/><path d="M6 26a18 18 0 0 1 8-13" stroke="#ff5a5f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 9l1 5-5 1z" fill="#ff5a5f"/></svg>
+  <p>Turn your phone sideways to play</p>
+</div></div>
 <section id="vJoin" class="view on">
   <h1>Phone Party</h1>
   <div class="card" style="margin-top:16px">
@@ -108,7 +118,7 @@ input[type=text]:focus { box-shadow: 0 0 0 4px #3b9dff66; }
     <button id="joinBtn" class="big">Join</button>
     <p id="joinMsg" class="msg"></p>
     <p class="note">Tip: hold the phone sideways for racing.</p>
-    <p class="note" style="opacity:.5;font-size:.8rem">new build · fb-18</p>
+    <p class="note" style="opacity:.5;font-size:.8rem">new build · fb-19</p>
   </div>
 </section>
 
@@ -237,10 +247,11 @@ function render() {
     const dgl = state.layout === 'doodle';
     $('#ctrlDoodle').style.display = dgl ? '' : 'none';
     $('#status').style.display = dgl ? 'none' : '';
-    if (dgl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#ctrlTap').style.display = 'none'; $('#meter').style.display = 'none'; $('#holding').style.display = 'none'; return; }
+    if (dgl) { document.body.classList.remove('land'); $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#ctrlTap').style.display = 'none'; $('#meter').style.display = 'none'; $('#holding').style.display = 'none'; return; }
     const tapl = state.layout === 'tap';
     $('#ctrlTap').style.display = tapl ? '' : 'none';
-    if (tapl) { $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#holding').style.display = 'none'; $('#meter').style.display = state.game === 'boat' ? '' : 'none'; $('#tapBtn').textContent = state.tap || 'TAP'; $('#tapTip').textContent = state.game === 'boat' ? 'Or swing the phone like a paddle on each drum beat.' : ''; $('#status').textContent = state.hint || 'Get ready…'; return; }
+    if (tapl) { document.body.classList.remove('land'); $('#ctrlRace').style.display = 'none'; $('#ctrlPad').style.display = 'none'; $('#holding').style.display = 'none'; $('#meter').style.display = state.game === 'boat' ? '' : 'none'; $('#tapBtn').textContent = state.tap || 'TAP'; $('#tapTip').textContent = state.game === 'boat' ? 'Or swing the phone like a paddle on each drum beat.' : ''; $('#status').textContent = state.hint || 'Get ready…'; return; }
+    document.body.classList.add('land');
     const race = state.layout === 'race';
     $('#ctrlRace').style.display = race ? '' : 'none';
     $('#ctrlPad').style.display = race ? 'none' : '';
@@ -254,6 +265,7 @@ function render() {
     return;
   }
   inPlay = false;
+  document.body.classList.remove('land');
   view('vLobby');
   const b = $('#lobbyBody');
   if (state.mode === 'results') {
