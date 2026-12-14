@@ -47,7 +47,7 @@ export function createStage(canvas) {
     composer = new EffectComposer(renderer);
     renderPass = new RenderPass(new THREE.Scene(), camera);
     composer.addPass(renderPass);
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.45, 0.8));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.4, 0.95));
     composer.addPass(new OutputPass());
   } catch (e) { composer = null; }
 
