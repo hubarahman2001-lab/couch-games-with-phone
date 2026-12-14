@@ -2,6 +2,10 @@
 // Shared 3D toolkit: stage, lights, materials, little low-poly models, effects and sound.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export { THREE };
 
@@ -37,6 +41,16 @@ export function createStage(canvas) {
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, 1, 900);
   const S = { renderer, camera, scene: null, sun: null, hemi: null, onResize: null };
 
+  // soft bloom so bright colours, lights and confetti glow — one place, lifts every game
+  let composer = null, renderPass = null;
+  try {
+    composer = new EffectComposer(renderer);
+    renderPass = new RenderPass(new THREE.Scene(), camera);
+    composer.addPass(renderPass);
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.45, 0.8));
+    composer.addPass(new OutputPass());
+  } catch (e) { composer = null; }
+
   S.newScene = function (opts = {}) {
     const scene = new THREE.Scene();
     const top = opts.skyTop || '#7cc8ff', bottom = opts.skyBottom || '#fff2d9';
@@ -60,6 +74,7 @@ export function createStage(canvas) {
   function resize() {
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
+    composer && composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     S.onResize && S.onResize(w, h);
@@ -67,7 +82,7 @@ export function createStage(canvas) {
   window.addEventListener('resize', resize);
   resize();
   S.resize = resize;
-  S.render = () => { if (S.scene) renderer.render(S.scene, camera); };
+  S.render = () => { if (!S.scene) return; if (composer) { renderPass.scene = S.scene; renderPass.camera = camera; composer.render(); } else renderer.render(S.scene, camera); };
   // Put the camera so a box of size (w x d) around (cx, cz) fits the screen, looking down at an angle.
   S.frame = function (cx, cz, w, d, tilt = 0.95, extra = 1.08) {
     const fov = THREE.MathUtils.degToRad(camera.fov);
