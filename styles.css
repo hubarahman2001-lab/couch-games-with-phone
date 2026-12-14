@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand h1 { margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1; font-weight: 800; color: #fff; letter-spacing: .5px; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 0 var(--ink); }
 
 .join { align-self: start; justify-self: start; display: flex; gap: 22px; padding: 18px 24px 18px 18px; align-items: center; max-width: 640px; }
-.qr { width: clamp(150px, 15vw, 210px); aspect-ratio: 1; border-radius: 16px; background: #fff; display: grid; place-items: center; border: 3px solid #e7ecf5; overflow: hidden; }
+.qr { width: clamp(220px, 22vw, 320px); aspect-ratio: 1; border-radius: 16px; background: #fff; display: grid; place-items: center; border: 3px solid #e7ecf5; overflow: hidden; }
 .qr svg, .qr img { width: 100%; height: 100%; display: block; }
 .join-lead { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
 .join-or { margin: 6px 0 10px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }

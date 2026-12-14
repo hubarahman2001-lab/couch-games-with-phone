@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partygon — party games, phones are the controllers</title>
+<meta name="description" content="Open it on any TV or laptop, everyone scans a code with their phone, and 8 mini-games later you've got a winner. Free, no install, 1 phone each.">
+<style>
+@font-face { font-family: 'Baloo 2'; font-weight: 400 800; font-display: swap;
+  src: url(fonts/baloo-2.woff2) format('woff2'), url(https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5.0.18/files/baloo-2-latin-800-normal.woff2) format('woff2'); }
+:root{
+  --night:#140e2e; --night2:#1d1547; --panel:#271c58; --panel-b:#3a2c78;
+  --text:#f4f0ff; --muted:#b4a9e4;
+  --sun:#ffc22e; --coral:#ff5a5f; --sky:#3b9dff; --mint:#22c993; --grape:#b48cff;
+  --ink:#140e2e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--night);color:var(--text);
+  overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(20,14,46,.72);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(180,169,228,.14)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.5rem;letter-spacing:-.01em}
+.brand .mark{width:38px;height:38px}
+.cta{font-family:inherit;font-weight:800;font-size:1.05rem;color:var(--ink);cursor:pointer;border:none;
+  padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--sun),var(--coral));
+  box-shadow:0 6px 0 #c23c56,0 14px 26px rgba(255,90,95,.34);transition:transform .12s cubic-bezier(.32,.72,0,1),box-shadow .12s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 #c23c56,0 18px 30px rgba(255,90,95,.42)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #c23c56}
+.cta.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px rgba(180,169,228,.4)}
+.cta.ghost:hover{box-shadow:inset 0 0 0 2px var(--grape);transform:translateY(-2px)}
+
+/* ---- hero ---- */
+.hero{position:relative;padding:76px 0 90px;text-align:center}
+.glow{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 46% at 50% 30%,rgba(122,86,255,.42),transparent 70%),
+             radial-gradient(42% 34% at 78% 12%,rgba(59,157,255,.3),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;color:var(--grape);
+  background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.3);padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+h1{font-size:clamp(2.9rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.02em;font-weight:800;margin-bottom:20px}
+h1 .pop{background:linear-gradient(120deg,var(--sun),var(--coral) 46%,var(--grape));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.15rem,2.3vw,1.5rem);color:var(--muted);max-width:620px;margin:0 auto 34px;font-weight:500}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tags{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.98rem}
+.tags span{display:inline-flex;align-items:center;gap:7px}
+.tags svg{width:17px;height:17px;color:var(--mint)}
+
+/* ---- the screen scene ---- */
+.scene{margin:54px auto 0;max-width:760px;position:relative}
+.tv{position:relative;background:#0c0820;border:4px solid #3a2c78;border-radius:22px;padding:14px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 10px rgba(58,44,120,.25)}
+.tv-screen{border-radius:12px;overflow:hidden;aspect-ratio:16/9;
+  background:radial-gradient(120% 120% at 50% 0%,#2a2060,#15102e);position:relative}
+.tv-foot{width:120px;height:16px;margin:0 auto;background:#3a2c78;border-radius:0 0 10px 10px}
+.tv-stand{width:54px;height:26px;margin:0 auto;background:#271c58;border-radius:0 0 8px 8px}
+.confetti-s{position:absolute;border-radius:2px;opacity:.9;will-change:transform}
+@keyframes drift{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(420px) rotate(220deg)}}
+.phone{position:absolute;width:62px;height:120px;border-radius:14px;background:linear-gradient(160deg,#2a2060,#1a1340);
+  border:3px solid #4a3a92;box-shadow:0 14px 26px rgba(0,0,0,.4);display:grid;place-items:center}
+.phone i{width:60%;height:60%;border-radius:8px;display:block}
+.phone.p1{left:-46px;top:40%;transform:rotate(-13deg)}
+.phone.p2{right:-44px;top:30%;transform:rotate(12deg)}
+.phone.p3{right:6%;bottom:-54px;transform:rotate(-7deg)}
+.float{animation:bob 4.4s ease-in-out infinite}
+.float.b{animation-delay:-2.1s}.float.c{animation-delay:-3.3s}
+@keyframes bob{0%,100%{transform:translateY(0) var(--r,rotate(0))}50%{transform:translateY(-10px) var(--r,rotate(0))}}
+
+/* ---- sections ---- */
+section{padding:72px 0;position:relative}
+.kic{text-align:center;max-width:640px;margin:0 auto 46px}
+.kic h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.02em;line-height:1.02;margin-bottom:12px}
+.kic p{color:var(--muted);font-size:1.15rem;font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--panel);border:1px solid var(--panel-b);border-radius:20px;padding:30px 26px;text-align:center}
+.step .ic{width:66px;height:66px;margin:0 auto 18px}
+.step h3{font-size:1.45rem;margin-bottom:7px}
+.step p{color:var(--muted);font-weight:500}
+.step .no{font-size:1rem;color:var(--grape);font-weight:800;letter-spacing:.14em;margin-bottom:10px}
+
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.game{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;border:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.game svg{position:absolute;inset:0;width:100%;height:100%}
+.game span{position:relative;font-weight:800;font-size:1.15rem;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.f{background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;padding:24px}
+.f .ic{width:40px;height:40px;margin-bottom:14px;color:var(--sun)}
+.f h3{font-size:1.2rem;margin-bottom:5px}
+.f p{color:var(--muted);font-weight:500;font-size:.98rem}
+
+.final{text-align:center;background:linear-gradient(160deg,#241a52,#190f3c);border:1px solid var(--panel-b);
+  border-radius:28px;padding:64px 28px;margin:20px 0 10px}
+.final h2{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.02em;margin-bottom:14px}
+.final p{color:var(--muted);font-size:1.2rem;margin-bottom:30px;font-weight:500}
+
+footer{border-top:1px solid rgba(180,169,228,.14);padding:34px 0;color:var(--muted);text-align:center;font-size:.95rem}
+footer .brand{justify-content:center;margin-bottom:12px;font-size:1.3rem}
+
+@media(max-width:860px){.steps{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}.phone{display:none}.bar .cta.hide-sm{display:none}}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.32,.72,0,1),transform .6s cubic-bezier(.32,.72,0,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- reusable logo mark: a glowing screen with a polygon play-burst -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mark" viewBox="0 0 48 48">
+  <rect x="3" y="7" width="42" height="30" rx="8" fill="#271c58" stroke="#b48cff" stroke-width="2.5"/>
+  <path d="M24 13l4.2 6.1 7.3 1.3-5 5.4 1 7.3-6.8-3.2-6.8 3.2 1-7.3-5-5.4 7.3-1.3z" fill="#ffc22e"/>
+  <path d="M21 22.5v6l5.4-3z" fill="#140e2e"/>
+  <rect x="17" y="40" width="14" height="3.2" rx="1.6" fill="#b48cff"/>
+  <circle cx="9.5" cy="12.5" r="1.7" fill="#ff5a5f"/><circle cx="38.5" cy="12.5" r="1.7" fill="#22c993"/>
+</symbol>
+</defs></svg>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><svg class="mark"><use href="#mark"/></svg>Partygon</div>
+    <a class="cta hide-sm" href="https://hubarahman2001-lab.github.io/couch-games-with-phone/">Play free</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="eyebrow"><b></b>No app · no sign-up · just a code</div>
+    <h1>Your phones are<br>the <span class="pop">controllers</span>.</h1>
+    <p class="lead">Put Partygon on any TV or laptop. Everyone scans one code, and 8 quick mini-games decide who actually has the fastest thumbs.</p>
+    <div class="row">
+      <a class="cta" href="https://hubarahman2001-lab.github.io/couch-games-with-phone/">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Start a room</a>
+      <a class="cta ghost" href="#games">See the games</a>
+    </div>
+    <div class="tags">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>2–8 players</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Works on any screen</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>100% free</span>
+    </div>
+
+    <div class="scene reveal">
+      <div class="phone p1 float" style="--r:rotate(-13deg)"><i style="background:linear-gradient(160deg,#ff5a5f,#ffc22e)"></i></div>
+      <div class="phone p2 float b" style="--r:rotate(12deg)"><i style="background:linear-gradient(160deg,#3b9dff,#22c993)"></i></div>
+      <div class="phone p3 float c" style="--r:rotate(-7deg)"><i style="background:linear-gradient(160deg,#b48cff,#3b9dff)"></i></div>
+      <div class="tv">
+        <div class="tv-screen" id="tvScreen">
+          <svg viewBox="0 0 160 90" style="width:100%;height:100%">
+            <rect width="160" height="90" fill="#15102e"/>
+            <use href="#mark" x="56" y="20" width="48" height="48"/>
+            <text x="80" y="80" text-anchor="middle" fill="#b4a9e4" font-family="Baloo 2,sans-serif" font-weight="800" font-size="9">PARTYGON</text>
+          </svg>
+        </div>
+      </div>
+      <div class="tv-foot"></div><div class="tv-stand"></div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kic reveal"><h2>Set up in 30 seconds</h2><p>No downloads, no accounts, no cables. If you can open a web page, you're ready.</p></div>
+    <div class="steps">
+      <div class="step reveal"><div class="no">STEP 01</div>
+        <svg class="ic" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="27" rx="4" fill="#271c58" stroke="#3b9dff" stroke-width="2.5"/><rect x="17" y="40" width="14" height="3" rx="1.5" fill="#3b9dff"/><path d="M19 17l12 5-12 5z" fill="#3b9dff"/></svg>
+        <h3>Open on the TV</h3><p>Load Partygon on any big screen — smart TV, laptop or monitor.</p></div>
+      <div class="step reveal"><div class="no">STEP 02</div>
+        <svg class="ic" viewBox="0 0 48 48"><rect x="15" y="4" width="18" height="34" rx="4" fill="#271c58" stroke="#22c993" stroke-width="2.5"/><rect x="20" y="9" width="8" height="8" fill="#22c993"/><rect x="20" y="20" width="8" height="3" fill="#22c993"/><rect x="20" y="25" width="5" height="3" fill="#22c993"/></svg>
+        <h3>Scan the code</h3><p>Everyone points their phone camera at the code and joins the room.</p></div>
+      <div class="step reveal"><div class="no">STEP 03</div>
+        <svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#271c58" stroke="#ffc22e" stroke-width="2.5"/><path d="M24 11l3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.4L24 33.9 17.4 31.4l1.3-7.4-5.4-5.2 7.4-1.1z" fill="#ffc22e"/></svg>
+        <h3>Play & win</h3><p>Tilt, tap and swipe through 8 games. Points stack up to one champion.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <div class="kic reveal"><h2>8 games, one code</h2><p>A whole party night in a single link — each game plays completely differently.</p></div>
+    <div class="games">
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ff5a5f"/><path d="M0 70h100v30H0z" fill="#c23c56"/><rect x="28" y="52" width="44" height="18" rx="7" fill="#fff"/><rect x="38" y="42" width="24" height="14" rx="5" fill="#ffe3b0"/><circle cx="36" cy="72" r="9" fill="#140e2e"/><circle cx="64" cy="72" r="9" fill="#140e2e"/></svg><span>Turbo Track</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffc22e"/><rect x="26" y="46" width="48" height="30" rx="6" fill="#3a2c78"/><rect x="20" y="42" width="60" height="8" rx="4" fill="#271c58"/><circle cx="50" cy="34" r="8" fill="#ff5a5f"/><path d="M42 58c4-5 12-5 16 0" stroke="#ffc22e" stroke-width="3" fill="none"/></svg><span>Kitchen Rush</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#22c993"/><path d="M0 72h100v28H0z" fill="#17a074"/><ellipse cx="50" cy="70" rx="18" ry="14" fill="#fff"/><circle cx="43" cy="58" r="6" fill="#fff"/><circle cx="57" cy="58" r="6" fill="#fff"/><circle cx="43" cy="66" r="2.3" fill="#140e2e"/><circle cx="57" cy="66" r="2.3" fill="#140e2e"/></svg><span>Animal Garden</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3b9dff"/><path d="M14 60h72l-10 16H24z" fill="#ff5a5f"/><path d="M50 60V40M50 40c-8-2-8-12 0-12s8 10 0 12z" fill="#ffc22e" stroke="#140e2e" stroke-width="2"/><path d="M20 80c10-6 50-6 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg><span>Dragon Boat</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#b48cff"/><circle cx="36" cy="46" r="15" fill="#fde2c8"/><circle cx="64" cy="46" r="15" fill="#fde2c8"/><path d="M14 78c6-14 58-14 72 0z" fill="#271c58"/><circle cx="36" cy="44" r="2.6" fill="#140e2e"/><circle cx="64" cy="44" r="2.6" fill="#140e2e"/></svg><span>Sumo Island</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#17a074"/><path d="M20 72C30 30 54 20 82 22 76 50 56 74 20 78z" fill="#ffc22e"/><circle cx="40" cy="52" r="7" fill="#ff5a5f"/><circle cx="60" cy="40" r="6" fill="#3b9dff"/><circle cx="54" cy="60" r="5" fill="#b48cff"/></svg><span>Paint Wars</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ff8a3d"/><rect x="18" y="26" width="64" height="46" rx="6" fill="#fff"/><path d="M30 52c6-10 14-10 20 0s14 10 20 0" stroke="#140e2e" stroke-width="3.5" fill="none"/><path d="M70 20l10 10-6 6-10-10z" fill="#271c58"/></svg><span>Doodle Guess</span></div>
+      <div class="game reveal"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3b9dff"/><rect x="38" y="28" width="24" height="12" fill="#ffc22e"/><rect x="36" y="42" width="28" height="12" fill="#ff5a5f"/><rect x="34" y="56" width="32" height="12" fill="#22c993"/><path d="M20 14h46M50 14v10" stroke="#271c58" stroke-width="3" fill="none"/></svg><span>Crane Tower</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="kic reveal"><h2>Made for a room full of people</h2></div>
+    <div class="feat">
+      <div class="f reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M15.5 14c2.8.2 4.5 1.9 4.5 5"/></svg><h3>2 to 8 players</h3><p>From a quick duel to a packed living room.</p></div>
+      <div class="f reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg><h3>Any big screen</h3><p>TV, laptop or projector. The phone is all each player needs.</p></div>
+      <div class="f reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant join</h3><p>Scan a code and you're in — nothing to download or install.</p></div>
+      <div class="f reveal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.3-9.2-9C1.3 8.5 3 5 6.5 5 9 5 10.5 6.7 12 9c1.5-2.3 3-4 5.5-4C21 5 22.7 8.5 21.2 12 19 16.7 12 21 12 21z"/></svg><h3>Free forever</h3><p>No ads, no accounts, no catch. Just open it and play.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Gather everyone. Start a room.</h2>
+      <p>One screen, a handful of phones, and about five minutes of chaos.</p>
+      <a class="cta" href="https://hubarahman2001-lab.github.io/couch-games-with-phone/">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Play Partygon free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg class="mark" style="width:30px;height:30px"><use href="#mark"/></svg>Partygon</div>
+    <p>© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.</p>
+  </div>
+</footer>
+
+<script>
+// © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
+// gentle confetti drift inside the TV, paused for reduced-motion
+const screen = document.getElementById('tvScreen');
+if (screen && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const cols = ['#ffc22e','#ff5a5f','#3b9dff','#22c993','#b48cff'];
+  for (let i = 0; i < 16; i++) { const s = document.createElement('i'); s.className = 'confetti-s';
+    const z = 5 + Math.random() * 7; s.style.cssText = `width:${z}px;height:${z*.6}px;left:${Math.random()*100}%;top:0;` +
+      `background:${cols[i%5]};animation:drift ${3.4+Math.random()*2.6}s linear ${-Math.random()*4}s infinite`;
+    screen.appendChild(s); }
+}
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e,i) => { if (e.isIntersecting) {
+  setTimeout(() => e.target.classList.add('in'), (i % 6) * 55); io.unobserve(e.target); } }), { threshold: .14 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
