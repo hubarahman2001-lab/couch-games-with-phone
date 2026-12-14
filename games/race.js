@@ -268,7 +268,7 @@ export default {
         gas = c.skill * band; brake = 0;
         if (Math.random() < dt * 0.3) c.turbo = Math.min(1, c.turbo + 0.25);
       } else {
-        const useTilt = i.hasTilt && Math.abs(i.tilt) > 0.02;
+        const useTilt = i.useTilt && Math.abs(i.tilt) > 0.02;
         steer = useTilt ? i.tilt : i.x;
         steer = Math.sign(steer) * Math.pow(Math.abs(steer), 1.3);
         steer = -steer;

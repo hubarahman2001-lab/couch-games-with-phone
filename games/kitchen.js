@@ -350,6 +350,9 @@ export default {
       const nz = ch.z + ch.vz * dt;
       if (tryMove(ch.x, nz)) ch.z = nz; else ch.vz = 0;
       ch.walk += Math.hypot(ch.vx, ch.vz) * dt;
+      // safety: if a dash punched the chef inside a station, step back out
+      const cc = Math.round(ch.x / T + (COLS - 1) / 2), cr = Math.round(ch.z / T + (ROWS - 1) / 2);
+      if (solid(cc, cr)) for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!solid(cc + dc, cr + dr)) { ch.x = tx(cc + dc); ch.z = tz(cr + dr); ch.vx = ch.vz = 0; break; }
     }
 
     const game = {

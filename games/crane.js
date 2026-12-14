@@ -64,9 +64,9 @@ export default {
     const hook = group(at(box(1.6, 0.5, 1.6, 0x1f2a44), 0, 0, 0));
     scene.add(hook);
 
-    hud.innerHTML = `<div class="pill timer">0 floors</div><div class="pill score lives"></div><div class="crane-turn"></div>`;
-    const floorsEl = hud.querySelector('.timer'), livesEl = hud.querySelector('.lives'), turnEl = hud.querySelector('.crane-turn');
-    const G = { phase: 'intro', t: 0, turn: 0, lives: LIVES, stack: [], hang: null, fall: null, swingT: 0, camY: 10, perfect: 0, sway: 0, swayV: 0 };
+    hud.innerHTML = `<div class="pill timer">0 floors</div><div class="pill clock">1:30</div><div class="pill score lives"></div><div class="crane-turn"></div>`;
+    const floorsEl = hud.querySelector('.timer'), clockEl = hud.querySelector('.clock'), livesEl = hud.querySelector('.lives'), turnEl = hud.querySelector('.crane-turn');
+    const G = { phase: 'intro', t: 0, turn: 0, lives: LIVES, stack: [], hang: null, fall: null, swingT: 0, camY: 10, perfect: 0, sway: 0, swayV: 0, left: 90 };
     const tower = new THREE.Group(); scene.add(tower);
     const base = floorBlock(0xe7ecf5); base.position.y = 1; tower.add(base);
     G.stack.push({ x: 0, m: base });
@@ -102,7 +102,7 @@ export default {
         if (G.lives <= 0) return gameOver('No floors left');
       } else {
         let x = f.x;
-        const perfect = Math.abs(d) < 0.45;
+        const perfect = Math.abs(d) < 0.9;
         if (perfect) { x = top.x; G.perfect++; SFX.good(); fx.spawn('star', x, topY() + 2, 0, 0xffc22e, 16); banner(G.perfect > 1 ? `Perfect x${G.perfect}!` : 'Perfect!', true); }
         else { G.perfect = 0; SFX.pop(); fx.spawn('puff', x, topY(), 0, 0xffffff, 6); }
         f.m.position.set(x, topY(), 0);
@@ -137,6 +137,7 @@ export default {
       update(dt, t) {
         G.t += dt;
         G.bestPerfect = Math.max(G.bestPerfect || 0, G.perfect);
+        if (G.phase === 'play') { G.left -= dt; clockEl.textContent = `${Math.floor(Math.max(0, G.left) / 60)}:${String(Math.floor(Math.max(0, G.left) % 60)).padStart(2, '0')}`; clockEl.classList.toggle('low', G.left <= 10); if (G.left <= 0) return gameOver("Time's up!"); }
         if (G.phase === 'intro' && G.t > 1.5) { G.phase = 'play'; banner('Build!', true); SFX.go(); newHang(); }
         if (G.nextHang > 0) { G.nextHang -= dt; if (G.nextHang <= 0 && G.phase === 'play') newHang(); }
         const top = topY();

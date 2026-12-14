@@ -101,6 +101,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hud .pill { position: absolute; background: #fff; border: var(--edge); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); padding: 4px 16px; font-weight: 800; font-size: 1.5rem; }
 .hud .timer { top: 18px; left: 50%; transform: translateX(-50%); min-width: 120px; text-align: center; font-variant-numeric: tabular-nums; }
 .hud .timer.low { background: var(--coral); color: #fff; }
+.hud .clock { top: 18px; left: 18px; font-variant-numeric: tabular-nums; }
+.hud .clock.low { background: var(--coral); color: #fff; }
 .hud .score { top: 18px; right: 18px; display: flex; align-items: center; gap: 8px; }
 .hud .score svg { width: 28px; height: 28px; }
 .hud .orders { position: absolute; top: 16px; left: 16px; display: flex; gap: 10px; }

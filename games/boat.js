@@ -193,8 +193,8 @@ export default {
         order.forEach((b, i) => { const r = rows[boats.indexOf(b)]; r.style.order = i; r.querySelector('.pos').textContent = i + 1; r.querySelector('.lap').textContent = b.done ? 'Done' : `${Math.max(0, Math.round(LEN + b.z))}m to go`; });
         timerEl.textContent = `${Math.floor(G.raceT / 60)}:${(G.raceT % 60).toFixed(1).padStart(4, '0')}`;
         // camera follows the pack from behind and above
-        const lead = Math.min(...boats.map(b => b.z)), back = Math.max(...boats.map(b => b.z));
-        const target = clamp((lead + back) / 2, -LEN + 10, 0);
+        const lead = Math.min(...boats.map(b => b.z));
+        const target = clamp(lead, -LEN + 10, 0);
         camZ = lerp(camZ, target + 46, Math.min(1, dt * 2));
         stage.camera.position.set(0, 30, camZ);
         stage.camera.lookAt(0, 0, camZ - 46);
