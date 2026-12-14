@@ -91,7 +91,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Game intro splash ---------- */
 .game-intro { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; padding: 20px;
-  background: radial-gradient(120% 90% at 50% 18%, rgba(59,157,255,.32), rgba(31,42,68,.95)); }
+  background: radial-gradient(130% 100% at 50% 15%, #2a3f86, #121a30); }
 .game-intro.on { display: grid; }
 .gi-card { text-align: center; animation: giPop .5s cubic-bezier(.3,1.6,.5,1) both; }
 .gi-art { width: min(88vw, 560px); height: clamp(150px, 27vh, 250px); margin: 0 auto 20px; border: var(--edge);
