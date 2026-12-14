@@ -132,8 +132,8 @@ function renderCards() {
     const g = GAMES[id];
     const b = document.createElement('button');
     b.className = 'game' + (S.sel === id ? ' sel' : '');
-    b.innerHTML = `<span class="art">${ART[id]}</span><h3>${g.title}</h3><p>${g.blurb}</p>${MIN[id] > 1 ? `<span class="min-badge">Needs ${MIN[id]}+ players</span>` : ''}` +
-      (id === 'race' ? `<label class="opt"><input type="checkbox" ${S.workout ? 'checked' : ''}> Workout race</label>` : '');
+    b.innerHTML = `<span class="art">${ART[id]}</span><div class="g-body"><h3>${g.title}</h3><p>${g.blurb}</p>${MIN[id] > 1 ? `<span class="min-badge">Needs ${MIN[id]}+ players</span>` : ''}` +
+      (id === 'race' ? `<label class="opt"><input type="checkbox" ${S.workout ? 'checked' : ''}> Workout race</label>` : '') + `</div>`;
     b.addEventListener('click', e => {
       if (e.target.closest('label')) return;
       if (S.sel === id) startGame(id); else { S.sel = id; renderCards(); syncPhones(); }
@@ -238,6 +238,7 @@ function updateLobby(dt, t) {
 // ---------------- screens ----------------
 function show(id) { ['#lobby', '#results'].forEach(s => $(s).classList.toggle('on', s === id)); }
 function toLobby() {
+  S.starting = false; clearTimeout(S.startT); $('#gameIntro').classList.remove('on');
   disposeGame();
   S.mode = 'lobby';
   $('#hud').classList.remove('on');
@@ -268,10 +269,19 @@ function startGame(id) {
   if (active().length < (MIN[id] || 1)) { $('#netState').textContent = GAMES[id].title + ' needs ' + MIN[id] + ' or more players.'; return; }
   const notReady = active().filter(p => leader() !== p && !p.ready);
   if (notReady.length) { $('#netState').textContent = 'Waiting for everyone to tap Ready (' + (active().length - 1 - notReady.length) + '/' + (active().length - 1) + ').'; return; }
-  MUSIC.stop();
+  if (S.starting) return;
+  // show the game's intro card first, so nobody's surprised by a sudden start
+  S.starting = true; S.sel = id; MUSIC.stop();
+  $('#giArt').innerHTML = ART[id]; $('#giTitle').textContent = GAMES[id].title; $('#giHow').textContent = GAMES[id].hint || GAMES[id].blurb || '';
+  show(null); $('#gameIntro').classList.add('on'); SFX.join();
+  active().forEach(p => status(p, 'Get ready — ' + GAMES[id].title + '!'));
+  clearTimeout(S.startT); S.startT = setTimeout(() => launchGame(id), 2600);
+}
+function launchGame(id) {
+  S.starting = false; $('#gameIntro').classList.remove('on');
+  if (!active().length) return toLobby();
   disposeGame();
   S.gameId = id; S.sel = id; S.mode = 'play';
-  show(null);
   $('#hud').classList.add('on');
   $('#quitBtn').classList.remove('hidden');
   active().forEach(p => { p.input.x = 0; p.input.y = 0; });
